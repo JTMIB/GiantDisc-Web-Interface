@@ -52,6 +52,7 @@ $anz_row = gd_num_rows($qrystr);
 #print "$anz_row<br>";      
 
 	$a = 0;
+	$coverimg = '';
 	while ( $datensatz = gd_fetch_row($qrystr) )
     	{
     	foreach (gd_arr($datensatz) as $feld )
@@ -68,7 +69,7 @@ $anz_row = gd_num_rows($qrystr);
 $coverimg_t = explode(".", gd_str($coverimg));
 #print "$coverimg_t[0]<br>" ;
 #print "$coverimg_t[1]<br>" ;
-$coverimg_t = $coverimg_t[0] . "-t." . $coverimg_t[1];
+$coverimg_t = $coverimg_t[0] . "-t." . ($coverimg_t[1] ?? '');
 
 $qrystr = mysqli_query( $link, "UPDATE album SET coverimg=NULL WHERE cddbid LIKE '$cddbid%' and artist LIKE '$artist%' and title LIKE '$title%'");
 @unlink("$imagedir/$coverimg_t");
