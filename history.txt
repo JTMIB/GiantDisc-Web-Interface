@@ -662,10 +662,7 @@ Noch ein paar Links:
 23.11.2026  Mir ist aufgefallen, dass seit einiger Zeit das Auflisten Einzelner Musikstücke nicht funktioniert.
             In der korrigierten Version mit DeepSeek ist das Problem aber beseitigt.
             
-24.11.2026  Die aktuelle Version ist jetzt recht umfangreich getestet und für gut befunden.
-            Inzwischen habe ich den Ordner database ausgemisstet.
-            Jetzt bereite ich die neue Uploadversion vor.
-            Sie lautet: GD_Web_Interface_1_2_6.zip                        
+                        
             
 --------------------------------------------------------------------
 
@@ -702,15 +699,7 @@ Offene Punkte / Wunschliste:
 - Auskommentierte Zeilen in den Scripten entfernen
   Nicht benötigte Funktionen entfernen
   Alles was nicht mehr nützlich ist, entfernen.
-
-- Überflüssige Datenbanktabellen entfernen
-                parameter
-                player
-                playerstate
-                playlog
-                recordingitem
-                tracklistitem
-                  
+  
 - Möglichkeit Informationen oder Links zu Interpreten hinterlegen.
   Vielleicht macht eine eigene Tabelle sinn.
   Vielleicht Links zu Wikipedia setzen

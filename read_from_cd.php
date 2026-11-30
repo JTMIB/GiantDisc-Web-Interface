@@ -162,7 +162,7 @@ else
   
   
 	#$ergebnis = mysqli_query($link, "SELECT cddbid FROM album WHERE cddbid LIKE '$sourceid'" );
-	$ergebnis = mysqli_query( $link, "SELECT artist, title, coverimg, cddbid FROM album WHERE cddbid LIKE '$sourceid'" );
+	$ergebnis = mysqli_query( $link, "SELECT artist, title, coverimg, cddbid, cddbid_primnr, primnr FROM album WHERE cddbid LIKE '$sourceid'" );
 	$anz_album = gd_num_rows($ergebnis);
 
 #	mysqli_close($link);
@@ -172,19 +172,29 @@ if ($anz_album != 0)
 	{
 	$album_artist = '';
 	$album_title = '';
-	if ( $alb = gd_fetch_array($ergebnis) )
+	$album_primnr = '';
+	$album_cddbid_primnr = '';
+	while ( $alb = gd_fetch_array($ergebnis) )
 		{
 		$album_artist = gd_str($alb["artist"] ?? '');
 		$album_title = gd_str($alb["title"] ?? '');
+		$album_primnr = gd_str($alb["primnr"] ?? '');
+		$album_cddbid_primnr = gd_str($alb["cddbid_primnr"] ?? '');
+		print "<p>$output023 <b>$sourceid</b> &nbsp;/&nbsp; $output164 $album_primnr &nbsp;/&nbsp; ";
+		print "<b>$album_artist</b> &nbsp;-&nbsp; <i><a href=\"browse.php?l0=thisalb&albid=$album_cddbid_primnr\">$album_title</a></i> &nbsp; $output024</p>";
 		}
-	print "<p>$output023 <b>$sourceid</b> &nbsp;/&nbsp; ";
-	print "<b>$album_artist</b> &nbsp;-&nbsp; <i>$album_title</i> &nbsp; $output024</p>";
 
-	print "<p>$output025</p>";
-	print "<table align=right>";
-	print "<tr><td class=\"menuactive\"><a class=\"menuinactive\" href=\"index.php\">$output022</a></td>";
+  print "<p>$output025</p>";
+	
+  print "<table align=right>";
+  # Abbrechen
+	print "<tr><td class=\"menuactive\"><a class=\"menuinactive\" href=\"index.php\">$output165</a></td>";
 	print "<td>&nbsp; &nbsp; &nbsp;</td>";
-	print "<td class=\"menuactive\"><a class=\"menuinactive\" href=\"read_from_cd.php?schritt=2&sourceid=$sourceid&anz_track=$anz_track\">$output021</a></td></tr>";
+	# Nein - nicht überschreiben, sondern neuer Datenbankeintrag
+  print "<td class=\"menuactive\"><a class=\"menuinactive\" href=\"index.php\" title=\"$output166\">$output022</a></td>";
+	print "<td>&nbsp; &nbsp; &nbsp;</td>";
+	# Ja - überschreiben, welcher Datenbankeintrag
+	print "<td class=\"menuactive\"><a class=\"menuinactive\" href=\"read_from_cd.php?schritt=2&sourceid=$sourceid&anz_track=$anz_track\" title=\"$output167\">$output021</a></td></tr>";
 
 	print "</table>";
 
