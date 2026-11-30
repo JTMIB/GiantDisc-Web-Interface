@@ -221,6 +221,8 @@ if ( $ergebnis )
 #	track_temp();
 #	album_temp();
 	$modified = date("Y-m-d");
+$cddbid_primnr = '0000'.$sourceid;
+$sourceid_primnr = '0000'.$sourceid;
 
 ###  Sonderzeichen tauschen
   $artist = str_replace("'","&#39;",$artist);
@@ -228,7 +230,7 @@ if ( $ergebnis )
 
 if ($var_album_temp == 0)
   {	
-  $ergebnis = mysqli_query( $link, "INSERT INTO album_temp (artist, title, composer, cddbid, coverimg, covertxt, modified, genre) values('', '', '', '$sourceid', '', '', '$modified', '')" );
+  $ergebnis = mysqli_query( $link, "INSERT INTO album_temp (artist, title, composer, cddbid, cddbid_primnr, primnr, coverimg, covertxt, modified, genre) values('', '', '', '$sourceid', '$cddbid_primnr', '000', '', '', '$modified', '')" );
   }
 
 if ($var_album_temp == 0)
@@ -240,8 +242,8 @@ if ($var_album_temp == 0)
 #							values('aritst', 'track$x', '', '', '', 'NULL', '', '1', '1', '0', '0', '$sourceid', '$x', 'tr0x$sourceid-$x.$prefc', '', '', '', '', '', 'NULL', '', '$modified', '$modified', 'NULL')" );
 #		$ergebnis = mysqli_query($link, "INSERT INTO tracks_temp (artist, title, type, rating, length, source, sourceid, tracknb, mp3file, lyrics, created, modified)
 #							values('aritst', 'track$x', '1', '1', '0', '0', '$sourceid', '$x', 'tr0x$sourceid-$x.$prefc', 'NULL', '$modified', '$modified')" );
-		$ergebnis = mysqli_query( $link, "INSERT INTO tracks_temp (artist, title, type, rating, length, source, sourceid, tracknb, mp3file, lyrics, created, modified)
-							values('aritst', 'track$x', '1', '1', '0', '0', '$sourceid', '$x', 'tr0x$sourceid-$x.$prefc', 'NULL', '$modified', '$modified')" );
+		$ergebnis = mysqli_query( $link, "INSERT INTO tracks_temp (artist, title, type, rating, length, source, sourceid, sourceid_primnr, tracknb, mp3file, lyrics, created, modified)
+							values('aritst', 'track$x', '1', '1', '0', '0', '$sourceid', '$sourceid_primnr', '$x', 'tr0x000$sourceid-$x.$prefc', 'NULL', '$modified', '$modified')" );
 
 		$x++;
 		}
@@ -727,6 +729,7 @@ $def_lang=$_GET['def_lang'] ?? null;
 $def_rating=$_GET['def_rating'] ?? null;
 $def_source=$_GET['def_source'] ?? null;
 $cddbid=$_GET['cddbid'] ?? null;
+$cddbid_primnr = '0000'.$cddbid;
 $anz_track=$_GET['anz_track'] ?? null;
 $lfn_track=$_GET['lfn_track'] ?? null;
 
@@ -1024,7 +1027,7 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 			$title = $feld;
 			if ($b < 10)
 				{
-				fwrite( $fp, "rm $mp3dir/tr0x$cddbid-$b.*\n");
+				fwrite( $fp, "rm $mp3dir/tr0x000$cddbid-$b.*\n");
 				###  Sonderzeichen zurück tauschen
 				$artist = str_replace("&#39;","'",$artist);
 				$title = str_replace("&#39;","'",$title);
@@ -1053,7 +1056,7 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
                $bitrate= "aac -b:a 96k";
                }                                                            
 #					fwrite( $fp, "ffmpeg -i $tempdir/track0$b.wav -c:a $bitrate  -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" metadata date=\"$year\" --metadata track=\"$b\" $mp3dir/tr0x$cddbid-$b.m4a\n");
-					fwrite( $fp, "ffmpeg -i $tempdir/track0$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x$cddbid-$b.m4a\n");
+					fwrite( $fp, "ffmpeg -i $tempdir/track0$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x000$cddbid-$b.m4a\n");
 					}
 # ffmpeg -i /var/www/html/music/00/track01.wav -c:a alac -metadata title="roughboys" -metadata artist="PETE TOWNSHEND" -metadata album="thebestofpetetownshend" -metadata track="1" -metadata date="1996" /var/www/html/music/00/track01_alac.m4a					
 				
@@ -1061,7 +1064,7 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 				if ($prefc == "opus")
 					{
 #					fwrite( $fp, "opusenc $tempdir/track0$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$cddbid-$b.ogg\n");
-					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track0$b.wav $mp3dir/tr0x$cddbid-$b.opus\n");
+					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track0$b.wav $mp3dir/tr0x000$cddbid-$b.opus\n");
 					}
 # opusenc --bitrate 256 --album "Goldeneye" --artist "Tina Turner" --title "Goldeneye" track01.wav track01.opus
 
@@ -1070,51 +1073,51 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 					{
 					if ($id3tag == "yes")
 						{
-						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
 						}
 					else
 						{
-						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate -o $mp3dir/tr0x$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
 						}
 					}
 				# for lame and notlame (mp3))
 				if ($prefc == "mp3")
 					{
-					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track0$b.wav $mp3dir/tr0x$cddbid-$b.mp3\n");
+					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track0$b.wav $mp3dir/tr0x000$cddbid-$b.mp3\n");
 					if ($id3tag == "yes")
-						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x$cddbid-$b.mp3\n");
+						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x000$cddbid-$b.mp3\n");
 					}
 				# for flac
 				if ($prefc == "flac")
 					{
-					fwrite( $fp, "flac -$bitrate $tempdir/track0$b.wav -o $mp3dir/tr0x$cddbid-$b.flac\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
+					fwrite( $fp, "flac -$bitrate $tempdir/track0$b.wav -o $mp3dir/tr0x000$cddbid-$b.flac\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
 					}
-				fwrite( $fp, "chmod 666 $mp3dir/tr0x$cddbid-$b.*\n");
-        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x$cddbid-$b.*\n");	
+				fwrite( $fp, "chmod 666 $mp3dir/tr0x000$cddbid-$b.*\n");
+        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x000$cddbid-$b.*\n");	
 				fwrite( $fp, "rm $tempdir/track0$b.wav\n");
 #				fwrite( $fp, "rm /home/music/00/track0$b.inf\n");
 #				fwrite( $fp, "rm /home/music/00/track0$b.cddb\n");
 				}
 			else
 				{
-				fwrite( $fp, "rm $mp3dir/tr0x$cddbid-$b.*\n");
+				fwrite( $fp, "rm $mp3dir/tr0x000$cddbid-$b.*\n");
 
 				# for ffmpeg (M4A)
 				if ($prefc == "m4a")
 					{
 #					fwrite( $fp, "ffmpeg -i $tempdir/track$b.wav -c:a $bitrate  -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" metadata date=\"$year\" --metadata track=\"$b\" $mp3dir/tr0x$cddbid-$b.m4a\n");
-					fwrite( $fp, "ffmpeg -i $tempdir/track$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x$cddbid-$b.m4a\n");
+					fwrite( $fp, "ffmpeg -i $tempdir/track$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x000$cddbid-$b.m4a\n");
 					}
         # for opusenc (opus)
 				if ($prefc == "opus")
 					{
 #					fwrite( $fp, "opusenc $tempdir/track$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$cddbid-$b.ogg\n");
-					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track$b.wav $mp3dir/tr0x$cddbid-$b.opus\n");
+					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track$b.wav $mp3dir/tr0x000$cddbid-$b.opus\n");
 					}
                     				
 				# for oggenc (ogg)
@@ -1122,32 +1125,32 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 					{
 					if ($id3tag == "yes")
 						{
-						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
 						}
 					else
 						{
-						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate -o $mp3dir/tr0x$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
 						}
 					}
 				# for lame and notlame (mp3))	
 				if ($prefc == "mp3")
 					{
-					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track$b.wav $mp3dir/tr0x$cddbid-$b.mp3\n");
+					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track$b.wav $mp3dir/tr0x000$cddbid-$b.mp3\n");
 					if ($id3tag == "yes")
-						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x$cddbid-$b.mp3\n");
+						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x000$cddbid-$b.mp3\n");
 					}
 				# for flac
 				if ($prefc == "flac")
 					{
-					fwrite( $fp, "flac -$bitrate $tempdir/track$b.wav -o $mp3dir/tr0x$cddbid-$b.flac\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
+					fwrite( $fp, "flac -$bitrate $tempdir/track$b.wav -o $mp3dir/tr0x000$cddbid-$b.flac\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
 					}
-				fwrite( $fp, "chmod 666 $mp3dir/tr0x$cddbid-$b.*\n");
-        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x$cddbid-$b.*\n");
+				fwrite( $fp, "chmod 666 $mp3dir/tr0x000$cddbid-$b.*\n");
+        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x000$cddbid-$b.*\n");
 				fwrite( $fp, "rm $tempdir/track$b.wav\n");
 #				fwrite( $fp, "rm /home/music/00/track$b.inf\n");
 #				fwrite( $fp, "rm /home/music/00/track$b.cddb\n");
@@ -1234,11 +1237,11 @@ if ($anz_reihen == 0)
 
 	$ergebnis = mysqli_query( $link , "INSERT INTO tracks (artist, title, genre1, genre2,
 										year,lang, type, rating, length, source,
-										sourceid, tracknb, mp3file, quality,
+										sourceid, sourceid_primnr, tracknb, mp3file, quality,
 										voladjust,lengthfrm, startfrm, bpm, lyrics,
 										bitrate, created, modified, backup)
 								SELECT artist, title, genre1, genre2, year,
-									lang, type, rating, length, source, sourceid,
+									lang, type, rating, length, source, sourceid, sourceid_primnr,
 									tracknb, mp3file, quality, voladjust,
 									lengthfrm, startfrm, bpm, lyrics,
 									bitrate, created, modified, backup

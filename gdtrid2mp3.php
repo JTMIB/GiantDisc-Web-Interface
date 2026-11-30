@@ -62,7 +62,7 @@ if (strcmp(gd_str($playtp), "pr")==0 && !isset($prAlbum)){
       die( "Keine Verbindung zu MySQL" );
  $abfrage = "SELECT tracks.length, tracks.artist, tracks.title, tracks.mp3file
   FROM tracks, playlistitem
-  WHERE playlistitem.playlist = $prPlaylist AND playlistitem.trackid = tracks.id";
+  WHERE playlistitem.playlist = $prPlaylist AND playlistitem.trackid = tracks.id ORDER BY playlistitem.tracknumber";
  $recset = mysqli_query ( $link, $abfrage);
 
     header("Content-disposition: inline; filename=playlist.m3u");
@@ -115,7 +115,7 @@ while ( $datensatz = gd_fetch_row($recset) )
     header("Content-Type: audio/x-mpegurl");
     header("Content-Location: foo.m3u");
     print "#EXTM3U\n";
-    print "#EXTINF:".$row[length].",".$row[artist]." - ".$row[title]."\n";
+    print "#EXTINF:".$row['length'].",".$row['artist']." - ".$row['title']."\n";
     print "http://$httphost/~music/webint/".$mp3path."\n";
     gd_free($recset);
     mysqli_close( $link );  
@@ -138,7 +138,7 @@ if(isset($prAlbum))
 $link =  mysqli_connect( MYSQL_HOST, MYSQL_USER, MYSQL_PASS, MYSQL_DB );
   if ( ! $link )
       die( "Keine Verbindung zu MySQL" );
-  $sql="SELECT * FROM tracks WHERE sourceid='".$albid."' ORDER BY tracknb ";
+  $sql="SELECT * FROM tracks WHERE sourceid_primnr='$albid' ORDER BY tracknb ";
   $recset = mysqli_query ( $link, $sql);
 
    header("Content-disposition: inline; filename=playlist.m3u");
@@ -156,18 +156,18 @@ $link =  mysqli_connect( MYSQL_HOST, MYSQL_USER, MYSQL_PASS, MYSQL_DB );
    }    
   
    print "#EXTINF:";
-   print "$row[length]";
+   print "{$row['length']}";
    print ",";
-   print "$row[artist]";
+   print "{$row['artist']}";
    print " - ";
-   print "$row[title]";
+   print "{$row['title']}";
    print "\n";
    
 
     $l = strlen(gd_str($PATH_ABSOLUTE_mp3)) - 3;
     $mp3path = substr($PATH_ABSOLUTE_mp3,$l,3);
     print "http://$httphost/music"."$mp3path"."/";
-    print "$row[mp3file]";
+    print "{$row['mp3file']}";
     print "\n";
 
 }

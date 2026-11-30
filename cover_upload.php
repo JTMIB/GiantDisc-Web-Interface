@@ -33,10 +33,11 @@ ini_set('pcre.jit', 0);
 
 
 ## Variablen aus Browser-Zeile
-$cddbid=$_POST['cddbid'] ?? null;
+$cddbid_primnr=$_POST['cddbid_primnr'] ?? null;
+if ($cddbid_primnr === null) { $cddbid_primnr = '000' . ($_POST['cddbid'] ?? ''); }
 
 
-print "<meta http-equiv=\"refresh\" content=\"5;URL=cover.php?cddbid=$cddbid\">";
+print "<meta http-equiv=\"refresh\" content=\"5;URL=cover.php?cddbid_primnr=$cddbid_primnr\">";
 ?>  
 
   
@@ -117,7 +118,7 @@ if ($hochladen == "Fehler")
 
     echo "$output105<br>";
 
-    $recset = mysqli_query ($link, "SELECT mp3file FROM tracks WHERE sourceid = '$cddbid' AND tracknb = 1 ");
+    $recset = mysqli_query ($link, "SELECT mp3file FROM tracks WHERE sourceid_primnr = '$cddbid_primnr' AND tracknb = 1 ");
     while($row = gd_fetch_object($recset))
         {
         $mp3file = $row->mp3file;
@@ -177,7 +178,7 @@ ImagePNG($neuesBild,"$imagedir"."/"."$new_tumb_name".".png", 100);
 
 @unlink("/$upload_verzeichnis/$dateiname");
 
-  $ergebnis = mysqli_query( $link, "UPDATE album SET coverimg = '$new_img_name' WHERE cddbid = '$cddbid'");
+  $ergebnis = mysqli_query( $link, "UPDATE album SET coverimg = '$new_img_name' WHERE cddbid_primnr = '$cddbid_primnr'");
 
 #  print "<hr><br>";
 #  print "$new_img_name<br>";

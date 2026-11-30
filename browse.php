@@ -202,7 +202,7 @@ if (isset($l0)){
       }
 
 	  if (isset($albid)){ # albumid / level 3 specified?
-        $qrystr = "SELECT * FROM tracks WHERE sourceid = '$albid' ORDER BY tracknb ";
+        $qrystr = "SELECT * FROM tracks WHERE sourceid_primnr = '$albid' ORDER BY tracknb ";
       }
 	}
   }
@@ -227,7 +227,7 @@ if (isset($l0)){
     }
 
     if (isset($albid)){ # albumid / level 2 specified?
-      $qrystr = "SELECT * FROM tracks WHERE sourceid = '$albid' ORDER BY tracknb ";
+      $qrystr = "SELECT * FROM tracks WHERE sourceid_primnr = '$albid' ORDER BY tracknb ";
     }
   }
 
@@ -248,7 +248,7 @@ if (isset($l0)){
     }
 
     if (isset($albid)){ # albumid / level 2 specified?
-      $qrystr = "SELECT * FROM tracks WHERE sourceid = '$albid' ORDER BY tracknb ";
+      $qrystr = "SELECT * FROM tracks WHERE sourceid_primnr = '$albid' ORDER BY tracknb ";
     }
   }
 
@@ -280,13 +280,13 @@ if (isset($l0)){
       $tempquery = "SELECT album.artist,
                           album.title,
                           album.composer,
-                          album.cddbid,
+                          album.cddbid_primnr,
                           album.coverimg,
                           album.covertxt,
                           album.modified,
                           album.genre
                           FROM album
-                          JOIN album_fav WHERE evaluation >= $evaluation AND album.cddbid = album_fav.cddbid
+                          JOIN album_fav WHERE evaluation >= $evaluation AND album.cddbid_primnr = album_fav.cddbid_primnr
                           ORDER BY album.artist";
       }
       else
@@ -305,37 +305,37 @@ if (isset($l0)){
                           artist		varchar(255),
                           title		varchar(255),
                           composer	varchar(255),
-                          cddbid		varchar(20) not null,
+                          cddbid_primnr		varchar(20) not null,
                           coverimg	varchar(255),
                           covertxt	mediumtext,
                           modified	date,
                           genre		varchar(10)
                           )");
 
-     $filter_step1 = "INSERT INTO fav_temp (artist, title, composer, cddbid, coverimg, covertxt, modified, genre)
+     $filter_step1 = "INSERT INTO fav_temp (artist, title, composer, cddbid_primnr, coverimg, covertxt, modified, genre)
                           SELECT album.artist,
                           album.title,
                           album.composer,
-                          album.cddbid,
+                          album.cddbid_primnr,
                           album.coverimg,
                           album.covertxt,
                           album.modified,
                           album.genre
                           FROM album
-                          JOIN tracks WHERE album.cddbid = tracks.sourceid AND tracks.tracknb = 1 AND tracks.source LIKE '%$source%'
+                          JOIN tracks WHERE album.cddbid_primnr = tracks.sourceid_primnr AND tracks.tracknb = 1 AND tracks.source LIKE '%$source%'
                           ORDER BY album.artist";     
      $ergebnis = mysqli_query( $link, $filter_step1);
 
      $tempquery = "SELECT fav_temp.artist,
                           fav_temp.title,
                           fav_temp.composer,
-                          fav_temp.cddbid,
+                          fav_temp.cddbid_primnr,
                           fav_temp.coverimg,
                           fav_temp.covertxt,
                           fav_temp.modified,
                           fav_temp.genre
                           FROM fav_temp
-                          JOIN album_fav WHERE evaluation >= $evaluation AND fav_temp.cddbid = album_fav.cddbid
+                          JOIN album_fav WHERE evaluation >= $evaluation AND fav_temp.cddbid_primnr = album_fav.cddbid_primnr
                           ORDER BY fav_temp.artist";     
      
      }
@@ -344,13 +344,13 @@ if (isset($l0)){
      $tempquery = "SELECT album.artist,
                           album.title,
                           album.composer,
-                          album.cddbid,
+                          album.cddbid_primnr,
                           album.coverimg,
                           album.covertxt,
                           album.modified,
                           album.genre
                           FROM album
-                          JOIN tracks WHERE cddbid = sourceid AND tracknb = 1 AND source = $source
+                          JOIN tracks WHERE cddbid_primnr = sourceid_primnr AND tracknb = 1 AND source = $source
                           ORDER BY album.artist";     
      }
 	    }
@@ -533,7 +533,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
 		{
 		print "<tr>";  #<tr class="lnodd"   ...even>
 ### Favoriten Beginn
-		  $abfrage_stern = mysqli_query( $link,"SELECT evaluation FROM album_fav WHERE cddbid LIKE '%$albumrecord[cddbid]%'" );
+		  $abfrage_stern = mysqli_query( $link,"SELECT evaluation FROM album_fav WHERE cddbid_primnr LIKE '%$albumrecord[cddbid_primnr]%'" );
 		  $anz_reihen_stern = gd_num_rows($abfrage_stern);
 		  if ( $anz_reihen_stern >= 1 )
 		    {
@@ -684,7 +684,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
 			print "<td class=\"trklst\"> - </td>";
 			# Link zum Album
 			$prefix = "browse.php?l0=thisalb&albid=";
-			print "<td><a class=\"brslst\" href=\"".$prefix.$albumrecord["cddbid"]."\">"
+			print "<td><a class=\"brslst\" href=\"".$prefix.$albumrecord["cddbid_primnr"]."\">"
 			.$albumrecord["title"]."</a></td> ";
 
 #			if (strlen(gd_str($prefix))>0){
@@ -704,7 +704,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
   #Alle Alben
   print "<td class=\"trklst\">&nbsp;<a href=\"gdtrid2mp3.php?playtp=pr"
         ."&prAlbum=1" #don't use a new value for $playtp, it would interfere with cookie-settings
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">"."<img border=\"0\" src=\"img/download.png\" width=\"40\" alt=\"Download\" title=\"$output132\"></a>";
 
@@ -712,7 +712,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"play.php?l0=thisalb";
         #print "&prAlbum=1"; 
-        print "&albid=".$albumrecord["cddbid"];
+        print "&albid=".$albumrecord["cddbid_primnr"];
         #print "&id=1";
         print "&step=start";
         print "\">";
@@ -723,14 +723,14 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"gdtrid2xspf.php?playtp=pr"
         ."&prAlbum=1" #don't use a new value for $playtp, it would interfere with cookie-settings
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">";
         print "<img border=\"0\" src=\"img/xspf.png\" width=\"40\" alt=\"Download\" title=\"$output134\"></a>";
         }      
 
   print "</td>";
-	print "<td>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<a href=\"cover.php?cddbid=".$albumrecord["cddbid"]."\">";
+	print "<td>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<a href=\"cover.php?cddbid_primnr=".$albumrecord["cddbid_primnr"]."\">";
 	print "<img border=\"0\" src=\"img/edit.png\" alt=\"Edit\" title=\"bearbeiten\"></td>";
         
 			print "</tr>";
@@ -826,7 +826,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
     ### This Album ###
   if (strcmp(gd_str($l0), "thisalb")==0){
 #    print "<h4>This Album</h4>";
-	$tempquery = "SELECT * FROM album WHERE cddbid LIKE '%$albid'";
+	$tempquery = "SELECT * FROM album WHERE cddbid_primnr LIKE '%$albid'";
     $recset = mysqli_query ( $link, $tempquery);
 	$a = 0;
 	$anz_reihen = gd_affected($link);
@@ -886,13 +886,13 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
 			print "<td class=\"trklst\"> - </td>";
 			# Link zum Album
 			$prefix = "browse.php?l0=thisalb&albid=";
-			print "<td><a class=\"brslst\" href=\"".$prefix.$albumrecord["cddbid"]."\">"
+			print "<td><a class=\"brslst\" href=\"".$prefix.$albumrecord["cddbid_primnr"]."\">"
 			.$albumrecord["title"]."</a></td> ";
 
   #Album-Playlist-Link (by Merlot)
   print "<td class=\"trklst\">&nbsp;<a href=\"gdtrid2mp3.php?playtp=pr"
         ."&prAlbum=1" #don't use a new value for $playtp, it would interfere with cookie-settings
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">"."<img border=\"0\" src=\"img/download.png\" width=\"40\" alt=\"Download\" title=\"$output132\"></a>";
 
@@ -900,7 +900,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"play.php?l0=thisalb";
         #print "&prAlbum=1"; 
-        print "&albid=".$albumrecord["cddbid"];
+        print "&albid=".$albumrecord["cddbid_primnr"];
         #print "&id=1";
         print "&step=start";
         print "\">";
@@ -911,7 +911,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"gdtrid2xspf.php?playtp=pr"
         ."&prAlbum=1" #don't use a new value for $playtp, it would interfere with cookie-settings
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">";
         print "<img border=\"0\" src=\"img/xspf.png\" width=\"40\" alt=\"Download\" title=\"$output134\"></a>";
@@ -923,7 +923,7 @@ print"<a href=\"browse.php?l0=allalb&pg=1&source=$source&evaluation=1\"><span cl
       
   # hier die Titel
 	  if (isset($albid)){ # albumid / level 3 specified?
-        $qrystr = "SELECT * FROM tracks WHERE sourceid = '$albid' ORDER BY tracknb ";
+        $qrystr = "SELECT * FROM tracks WHERE sourceid_primnr = '$albid' ORDER BY tracknb ";
 		}
 
 
@@ -1020,8 +1020,8 @@ print "<hr noshade>";
   $ergebnis = mysqli_query( $con, "INSERT INTO strack_temp SELECT * FROM tracks WHERE sourceid='' OR tracknb=1 " );
   
   $ergebnis = mysqli_query( $con, "DELETE FROM strack_temp
-                                        WHERE sourceid IN
-                                        (SELECT cddbid
+                                        WHERE sourceid_primnr IN
+                                        (SELECT cddbid_primnr
                                         FROM album)" );
 
 
@@ -1125,7 +1125,7 @@ $ergebnis = mysqli_query( $con, "DROP TABLE strack_temp" );
   print "<!-- --><a NAME='liste'></a><!-- -->";
 if (strcmp(gd_str($l0), "thisalb")!=0){
 if(strlen(gd_str($albid))>0){
-  	$tempquery = "SELECT * FROM album WHERE cddbid LIKE '%$albid'";
+  	$tempquery = "SELECT * FROM album WHERE cddbid_primnr LIKE '%$albid'";
     $recset = mysqli_query ( $link, $tempquery);
 	$a = 0;
 	$anz_reihen = gd_affected($link);
@@ -1192,7 +1192,7 @@ if (gd_affected($link)>0){print "<hr noshade>";}else{print "<p>&nbsp;</p>";}
   #Album-Playlist-Link (by Merlot)
   print "<td class=\"trklst\">&nbsp;<a href=\"gdtrid2mp3.php?playtp=pr"
         ."&prAlbum=1" #don't use a new value for $playtp, it would interfere with cookie-settings
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">"."<img border=\"0\" src=\"img/download.png\" width=\"40\" alt=\"Download\" title=\"$output132\"></a>";
 
@@ -1200,7 +1200,7 @@ if (gd_affected($link)>0){print "<hr noshade>";}else{print "<p>&nbsp;</p>";}
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"play.php?l0=thisalb";
         #print "&prAlbum=1"; 
-        print "&albid=".$albumrecord["cddbid"];
+        print "&albid=".$albumrecord["cddbid_primnr"];
         #print "&id=1";
         print "&step=start";
         print "\">";
@@ -1211,7 +1211,7 @@ if (gd_affected($link)>0){print "<hr noshade>";}else{print "<p>&nbsp;</p>";}
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"gdtrid2xspf.php?playtp=pr"
         ."&prAlbum=1" #don't use a new value for $playtp, it would interfere with cookie-settings
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">";
         print "<img border=\"0\" src=\"img/xspf.png\" width=\"40\" alt=\"Download\" title=\"$output134\"></a>";
@@ -1286,7 +1286,7 @@ $link =  mysqli_connect(MYSQL_HOST,MYSQL_USER,MYSQL_PASS,MYSQL_DB);
  if ( ! $link )
      die( "Keine Verbindung zu MySQL" );
      
-		  $abfrage_stern = mysqli_query( $link ,"SELECT evaluation FROM album_fav WHERE cddbid LIKE '%$albumrecord[cddbid]%'" );
+		  $abfrage_stern = mysqli_query( $link ,"SELECT evaluation FROM album_fav WHERE cddbid_primnr LIKE '%$albumrecord[cddbid_primnr]%'" );
 		  $anz_reihen_stern = gd_num_rows($abfrage_stern);
 		  if ( $anz_reihen_stern >= 1 )
 		    {
@@ -1374,7 +1374,7 @@ mysqli_close( $link );
   {
 	$imgpath = "img/no-img-sm.gif";
 #	print "<a href=\"$imgpath\">";
-	print "<a href=\"cover.php?cddbid=".$albumrecord["cddbid"]."\" title=\"bearbeiten\">";
+	print "<a href=\"cover.php?cddbid_primnr=".$albumrecord["cddbid_primnr"]."\" title=\"bearbeiten\">";
 	print "<img width=\"80\" src=\"".$imgpath."\" height=\"80\" border=\"0\">";
 	print "</a>";
   }
@@ -1383,7 +1383,7 @@ mysqli_close( $link );
   print "<td class=\"trklst\">".$albumrecord["artist"]."</td>";
   print "<td class=\"trklst\"> - </td>";
   if (strlen(gd_str($prefix))>0){
-    print "<td><a class=\"brslst\" href=\"".$prefix.$albumrecord["cddbid"]."#liste\">"
+    print "<td><a class=\"brslst\" href=\"".$prefix.$albumrecord["cddbid_primnr"]."#liste\">"
         .$albumrecord["title"]."</a></td> ";
   }
   else{
@@ -1392,8 +1392,8 @@ mysqli_close( $link );
 
 
   if ($showedit){
-    print "<td class=\"trklst\">&nbsp;<a href=\"gdeditalbum.php?cddbid="
-		   		.$albumrecord["cddbid"]."\" target=\"_blank\">"
+    print "<td class=\"trklst\">&nbsp;<a href=\"gdeditalbum.php?cddbid_primnr="
+		   		.$albumrecord["cddbid_primnr"]."\" target=\"_blank\">"
 				."<img border=\"0\" src=\"img/edit-c.gif\" alt=\"Edit\"></a></td>";
   }
 
@@ -1401,7 +1401,7 @@ mysqli_close( $link );
   #Alben
   print "<td class=\"trklst\">&nbsp;<a href=\"gdtrid2mp3.php?playtp=pr"
         ."&prAlbum=1" #don't use a new value for $playtp, it would interfere with cookie-settings
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">"."<img border=\"0\" src=\"img/download.png\" width=\"40\" alt=\"Download\" title=\"$output132\"></a>";
 
@@ -1409,7 +1409,7 @@ mysqli_close( $link );
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"play.php?l0=thisalb";
         #print "&prAlbum=1"; 
-        print "&albid=".$albumrecord["cddbid"];
+        print "&albid=".$albumrecord["cddbid_primnr"];
         #print "&id=1";
         print "&step=start";
         print "\">";
@@ -1420,14 +1420,14 @@ mysqli_close( $link );
         {
         print "&nbsp; &nbsp; &nbsp;<a href=\"gdtrid2xspf.php?playtp=pr"
         ."&prAlbum=1" #
-        ."&albid=".$albumrecord["cddbid"]
+        ."&albid=".$albumrecord["cddbid_primnr"]
         ."&id=1"
         ."\">";
         print "<img border=\"0\" src=\"img/xspf.png\" width=\"40\" alt=\"Download\" title=\"$output134\"></a>";
         } 
 
   print "</td>";
-	print "<td>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<a href=\"cover.php?cddbid=".$albumrecord["cddbid"]."\">";
+	print "<td>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<a href=\"cover.php?cddbid_primnr=".$albumrecord["cddbid_primnr"]."\">";
 	print "<img border=\"0\" src=\"img/edit.png\" alt=\"Edit\" title=\"$output149\"></td>";
 
   print "</tr>";

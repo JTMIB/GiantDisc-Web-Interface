@@ -550,8 +550,8 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
     }
 # errechnen von naechster cddbid
 if ($anz_reihen == 0)
-	$feld = "trxx00000000.mp3";
-$feld = substr(gd_str($feld), 4, 8);
+	$feld = "trxx00000000000.mp3";
+$feld = substr(gd_str($feld), 4, 11);
 $feld++;
 $lang = strlen(gd_str($feld));
 $soll = 8 - $lang;
@@ -563,11 +563,12 @@ while ($y < $soll)
 	}
 $reihe[$y] = $feld;
 $cddbid = implode("",$reihe);
+$cddbid_primnr = 'x000'.$cddbid;
 
 # in Tabelle album_temp schreiben
 print "<p><b>Album</b></p>";
 print "<p>$aartist - $aalbum<br>$acomposer<br>$cddbid<br>$genre<br>   $anz_track<br>$artist[1]<br></p>";	
-	$ergebnis = mysqli_query( $link, "INSERT INTO album_temp (artist, title, composer, cddbid, coverimg, covertxt, modified, genre) values('$aartist', '$aalbum', '$acomposer', '$cddbid', '', '', '$modified', '$genre')" );
+	$ergebnis = mysqli_query( $link, "INSERT INTO album_temp (artist, title, composer, cddbid, cddbid_primnr, primnr, coverimg, covertxt, modified, genre) values('$aartist', '$aalbum', '$acomposer', '$cddbid', '$cddbid_primnr', '000', '', '', '$modified', '$genre')" );
 
 
 	$n = 1;
@@ -575,6 +576,7 @@ print "<p>$aartist - $aalbum<br>$acomposer<br>$cddbid<br>$genre<br>   $anz_track
 #	$prefc = "opus";
 #	$bitrate="opus";
 	$sourceid = $cddbid;
+	$sourceid_primnr = 'x000'.$sourceid;
 	$target_path = $PATH_ABSOLUTE_mp3;
 	
 while ($n <= $anz_track)
@@ -595,9 +597,9 @@ while ($n <= $anz_track)
   $quelle = intval($source[$n]);
   $quelle = $quelle - 1;  
   $ergebnis = mysqli_query( $link, "INSERT INTO tracks_temp (artist, title, composer, genre1, genre2, year,
-                lang, type, rating, length, source, sourceid, tracknb, mp3file, quality, voladjust, lengthfrm, startfrm, bpm, lyrics, bitrate, created, modified)
+                lang, type, rating, length, source, sourceid, sourceid_primnr, tracknb, mp3file, quality, voladjust, lengthfrm, startfrm, bpm, lyrics, bitrate, created, modified)
 				values('$artist[$n]', '$title[$n]', '$composer[$n]', '$genre1[$n]', '$genre2[$n]', '$year[$n]',
-                '$langu[$n]', '$type[$n]', '$rating[$n]', '0', '$quelle', '$sourceid', '$n', 'trxx$cddbid.$prefc', '0', '0', '0', '0', '0', 'NULL', '$bitrate', '$modified', '$modified')" );
+                '$langu[$n]', '$type[$n]', '$rating[$n]', '0', '$quelle', '$sourceid', '$sourceid_primnr', '$n', 'trxx000$cddbid.$prefc', '0', '0', '0', '0', '0', 'NULL', '$bitrate', '$modified', '$modified')" );
 
   $ergebnis = mysqli_query( $link, "UPDATE tracks_temp SET lyrics = NULL WHERE lyrics IS NOT NULL");
   $ergebnis = mysqli_query( $link, "UPDATE tracks_temp SET composer = NULL WHERE composer IS NOT NULL");
@@ -609,7 +611,7 @@ while ($n <= $anz_track)
 
 #	move_uploaded_file($_FILES['datei']['tmp_name'], "$target_path/datei.mp3"); 
 	$i = $n - 1;
-	move_uploaded_file($_FILES['datei']['tmp_name'][$i], "$target_path/trxx$cddbid.$prefc");
+	move_uploaded_file($_FILES['datei']['tmp_name'][$i], "$target_path/trxx000$cddbid.$prefc");
 # $cddbid erhoehen	
 	$feld = $cddbid;
 	$feld++;
@@ -631,11 +633,11 @@ while ($n <= $anz_track)
 	$ergebnis = mysqli_query( $link, "INSERT INTO album SELECT * FROM album_temp" );
 	$ergebnis = mysqli_query( $link, "INSERT INTO tracks (artist, title, genre1, genre2,
 										year,lang, type, rating, length, source,
-										sourceid, tracknb, mp3file, quality,
+										sourceid, sourceid_primnr, tracknb, mp3file, quality,
 										voladjust,lengthfrm, startfrm, bpm, lyrics,
 										bitrate, created, modified, backup)
 								SELECT artist, title, genre1, genre2, year,
-									lang, type, rating, length, source, sourceid,
+									lang, type, rating, length, source, sourceid, sourceid_primnr,
 									tracknb, mp3file, quality, voladjust,
 									lengthfrm, startfrm, bpm, lyrics,
 									bitrate, created, modified, backup

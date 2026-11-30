@@ -263,7 +263,7 @@ $link =  mysqli_connect(MYSQL_HOST,MYSQL_USER,MYSQL_PASS,MYSQL_DB);
   if ( ! $link )
       die( "Keine Verbindung zu MySQL" );
       
-  $sql="SELECT * FROM tracks WHERE sourceid='".$albid."' ORDER BY tracknb ";
+  $sql="SELECT * FROM tracks WHERE sourceid_primnr='$albid' ORDER BY tracknb ";
   $recset = mysqli_query($link, $sql);
   $anz_row = gd_num_rows($recset);
 #  print "$anz_row<br>";
@@ -327,7 +327,7 @@ print "<table border=1>";
 print "<tr><td>";
 print "<hr>";
 
-$recset = mysqli_query($link, "SELECT artist, title, composer, cddbid, coverimg, covertxt, modified, genre FROM album WHERE cddbid = '$albid' ");
+$recset = mysqli_query($link, "SELECT artist, title, composer, cddbid, coverimg, covertxt, modified, genre FROM album WHERE cddbid_primnr = '$albid' ");
 #$anz_row = gd_num_rows($recset);
 #print "$anz_row<br>";
 
@@ -463,7 +463,7 @@ if (isset($l0)){
     ### This Album ###
   if (strcmp(gd_str($l0), "thisalb")==0){
 #    print "<h4>This Album</h4>";
-	$tempquery = "SELECT * FROM album WHERE cddbid LIKE '%$albid'";
+	$tempquery = "SELECT * FROM album WHERE cddbid_primnr LIKE '%$albid'";
     $recset = mysqli_query($link, $tempquery);
 	$a = 0;
 	$anz_reihen = gd_affected($link);
@@ -480,7 +480,7 @@ if (isset($l0)){
       print "</table>";
   # hier die Titel
 	  if (isset($albid)){ # albumid / level 3 specified?
-        $qrystr = "SELECT * FROM tracks WHERE sourceid = '$albid' ORDER BY tracknb ";
+        $qrystr = "SELECT * FROM tracks WHERE sourceid_primnr = '$albid' ORDER BY tracknb ";
 		}
 
 

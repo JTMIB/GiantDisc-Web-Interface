@@ -514,6 +514,7 @@ function GetRealVolume($v = 0) {
 function strack_temp() {
 #$createtable = mysqli_query($link, "CREATE TABLE strack_temp (
 $con = mysqli_connect(MYSQL_HOST,MYSQL_USER,MYSQL_PASS,MYSQL_DB);
+$createtable = mysqli_query( $con, 'DROP TABLE IF EXISTS strack_temp ' );
 $createtable = mysqli_query( $con, "CREATE TABLE strack_temp (
 artist        varchar(255),
 title         varchar(255),
@@ -527,6 +528,7 @@ rating        tinyint unsigned,
 length        smallint unsigned,
 source        tinyint unsigned,
 sourceid      char(20),
+sourceid_primnr char(20),
 tracknb       tinyint unsigned,
 mp3file       varchar(255),
 quality		  tinyint unsigned,
@@ -550,6 +552,7 @@ PRIMARY KEY (ID)
 # tracks_temp erstellen
 function track_temp() {
 $con = mysqli_connect(MYSQL_HOST,MYSQL_USER,MYSQL_PASS,MYSQL_DB);
+$createtable = mysqli_query( $con, 'DROP TABLE IF EXISTS tracks_temp ' );
 $createtable = mysqli_query( $con, "CREATE TABLE tracks_temp (
 artist        varchar(255),
 title         varchar(255),
@@ -563,6 +566,7 @@ rating        tinyint unsigned,
 length        smallint unsigned,
 source        tinyint unsigned,
 sourceid      char(20),
+sourceid_primnr char(20),
 tracknb       tinyint unsigned,
 mp3file       varchar(255),
 quality		  tinyint unsigned,
@@ -587,11 +591,14 @@ PRIMARY KEY (ID)
 function album_temp() {
 #$createtable = mysqli_query($link, "CREATE TABLE album_temp (
 $con = mysqli_connect(MYSQL_HOST,MYSQL_USER,MYSQL_PASS,MYSQL_DB);
+$createtable = mysqli_query( $con, 'DROP TABLE IF EXISTS album_temp ' );
 $createtable = mysqli_query( $con, "CREATE TABLE album_temp (
 artist		varchar(255),
 title		varchar(255),
 composer	varchar(255),
-cddbid		varchar(20) not null,
+cddbid		varchar(20) not null default '',
+cddbid_primnr	varchar(20) not null default '',
+primnr		varchar(10) not null default '',
 coverimg	varchar(255),
 covertxt	mediumtext,
 modified	date,
@@ -1441,9 +1448,9 @@ $yearstr = gd_str($row["year"]);
     if (strcmp(gd_str($playtp), "dl")==0){
         $anz_slash = substr_count(gd_str($mp3dir), "/");
         $teil_mp3 = explode("/", gd_str($mp3dir));
-      $verz_l = array($teil_mp3[$anz_slash] ?? '', "/" , $field ?? '');
+      $verz_l = array($teil_mp3[$anz_slash] ?? '', '/', $row["mp3file"]);
         $mp3verz = implode("", gd_arr($verz_l));
-        $mp3path = $mp3verz."/".$row["mp3file"];
+        $mp3path = $mp3verz;
         
      #$yearstr = $mp3path;
     }

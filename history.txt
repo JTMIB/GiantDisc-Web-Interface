@@ -631,6 +631,43 @@ Noch ein paar Links:
             und ausgiebig getestet.
             
 --------------------------------------------------------------------
+12.11.2026  So wie es aussieht ist die Disc-ID nicht eindeutig. Was ist also zu tun?
+
+            Im ersten Schritt werde ich das TABLE album erweitern um cddbid_primnr und primnr.
+            Die Spalte primnr wir dreistellig werden und von 000 bis 999 gehen.
+            Mehr gleiche cddbid wird man in seiner privaten Sammlung bestimmt nicht haben.
+            Die Spalte cddbid_primnr wird eine Zusammenstellung aus cddbid und primnr und bildet den PRIMARY KEY.
+            
+            Bei dieser Gelegenheit habe ich das Verzeichnis database etwas ausgedünnt.
+            
+            Möglicherweise können ein paar Tabellen gelöscht werden:
+                parameter
+                player
+                playerstate
+                playlog
+                recordingitem
+                tracklistitem
+              
+18.11.2026  gdeditalbum.php existiert nicht — Link in browse.php:1395
+
+20.11.2026  Nach einiger Überlegung sollte ich dem Feld cddbid_primnr in der Tabelle album
+            und dem Feld sourceid_primnr in der Tabelle tracks noch ein Zeichen vorne anstellen,
+            denn es besteht durchaus die Möglichkeit, dass immer noch Überschneidungen von Hochgeladenen Dateien und eingelesenen
+            Musikstücken möglich ist. Bei den MP3-Dateien gibt es die Unterscheidung ja schon im Namen.
+            Mit tr0x beginnen Dateien, die eingelesen wurden.
+            Mit trxx beginnen Dateien, die hochgeladen wurden.
+            Also werde ich bei eingelesenen Alben eine 0 vorne anstellen
+            und bei hochgeladenen Alben ein x.
+
+23.11.2026  Mir ist aufgefallen, dass seit einiger Zeit das Auflisten Einzelner Musikstücke nicht funktioniert.
+            In der korrigierten Version mit DeepSeek ist das Problem aber beseitigt.
+            
+24.11.2026  Die aktuelle Version ist jetzt recht umfangreich getestet und für gut befunden.
+            Inzwischen habe ich den Ordner database ausgemisstet.
+            Jetzt bereite ich die neue Uploadversion vor.
+            Sie lautet: GD_Web_Interface_1_2_6.zip                        
+            
+--------------------------------------------------------------------
 
 --------------------------------------------------------------------
 
@@ -661,12 +698,19 @@ Offene Punkte / Wunschliste:
 - Schriftfarbe ändern?
   Schriftgröße ändern?  
  
-- So wie es aussieht ist die Disc-ID nicht eindeutig. Was ist also zu tun?
 
 - Auskommentierte Zeilen in den Scripten entfernen
   Nicht benötigte Funktionen entfernen
   Alles was nicht mehr nützlich ist, entfernen.
-  
+
+- Überflüssige Datenbanktabellen entfernen
+                parameter
+                player
+                playerstate
+                playlog
+                recordingitem
+                tracklistitem
+                  
 - Möglichkeit Informationen oder Links zu Interpreten hinterlegen.
   Vielleicht macht eine eigene Tabelle sinn.
   Vielleicht Links zu Wikipedia setzen

@@ -238,6 +238,8 @@ DeviceAllow=/dev/sr1 rwm
 
 ProtectProc=default
 ProcSubset=all
+MemoryDenyWriteExecute=false
+
 
 Once the permissions have been set, the next step is to install Perl:
 

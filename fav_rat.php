@@ -18,26 +18,27 @@ include "control_web.inc";
       die( "Keine Verbindung zu MySQL" );
 
 ## Variablen aus Browser-Zeile
-$cddbid=$_GET['cddbid'] ?? null;
+$cddbid=$_GET['cddbid_primnr'] ?? null;
+if ($cddbid === null) { $cddbid = '000' . ($_GET['cddbid'] ?? ''); }
 $evaluation=$_GET['evaluation'] ?? null;
 $action=$_GET['action'] ?? null;
 
 if($action == "set")
   {
   print "$action<br>";
-  $ergebnis = mysqli_query( $link, "insert into album_fav (cddbid, evaluation) values('$cddbid', '$evaluation')" );
+  $ergebnis = mysqli_query( $link, "insert into album_fav (cddbid_primnr, evaluation) values('$cddbid', '$evaluation')" );
   }      
 
 if($action == "update")
   {
   print "$action<br>";
-  $ergebnis = mysqli_query( $link, "UPDATE album_fav SET evaluation = $evaluation WHERE cddbid LIKE '%$cddbid%'");
+  $ergebnis = mysqli_query( $link, "UPDATE album_fav SET evaluation = $evaluation WHERE cddbid_primnr LIKE '%$cddbid%'");
   } 
 
 if($action == "delete")
   {
   print "$action<br>";
-  $ergebnis = mysqli_query( $link, "DELETE FROM album_fav WHERE cddbid LIKE '%$cddbid%'");
+  $ergebnis = mysqli_query( $link, "DELETE FROM album_fav WHERE cddbid_primnr LIKE '%$cddbid%'");
   }
 
   #gd_free($ergebnis);

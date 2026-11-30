@@ -27,7 +27,7 @@ include "control_web.inc";
 include "gdwebdef.php";
 
 ## Variablen aus Browser-Zeile
-$cddbid=$_GET['cddbid'] ?? null;
+$cddbid=$_GET['cddbid_primnr'] ?? $_GET['cddbid'] ?? null;
 $artist=$_GET['artist'] ?? null;
 $title=$_GET['title'] ?? null;
 
@@ -47,7 +47,7 @@ print "$output103 $cddbid / $artist / $title $output104";
       die( "Keine Verbindung zu MySQL" );
 
 
-$qrystr = mysqli_query( $link, "SELECT * FROM album WHERE cddbid LIKE '$cddbid%' and artist LIKE '$artist%' and title LIKE '$title%'");
+$qrystr = mysqli_query( $link, "SELECT * FROM album WHERE cddbid_primnr LIKE '$cddbid%' and artist LIKE '$artist%' and title LIKE '$title%'");
 $anz_row = gd_num_rows($qrystr);
 #print "$anz_row<br>";      
 
@@ -58,7 +58,7 @@ $anz_row = gd_num_rows($qrystr);
     	foreach (gd_arr($datensatz) as $feld )
 		  	{
 			   $a++;
-			   if ($a == 5)
+			   if ($a == 7)
 			      {
             #print "$feld<br>";
             $coverimg = $feld;
@@ -71,7 +71,7 @@ $coverimg_t = explode(".", gd_str($coverimg));
 #print "$coverimg_t[1]<br>" ;
 $coverimg_t = $coverimg_t[0] . "-t." . ($coverimg_t[1] ?? '');
 
-$qrystr = mysqli_query( $link, "UPDATE album SET coverimg=NULL WHERE cddbid LIKE '$cddbid%' and artist LIKE '$artist%' and title LIKE '$title%'");
+$qrystr = mysqli_query( $link, "UPDATE album SET coverimg=NULL WHERE cddbid_primnr LIKE '$cddbid%' and artist LIKE '$artist%' and title LIKE '$title%'");
 @unlink("$imagedir/$coverimg_t");
 @unlink("$imagedir/$coverimg");
 

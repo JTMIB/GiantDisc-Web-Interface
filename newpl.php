@@ -50,6 +50,7 @@ $ergebnis = mysqli_query( $link , "SELECT id FROM playlist WHERE title = '$playl
 $anz_felder = gd_num_fields($ergebnis);
 
 $a = 0;
+$pl_id = 0;
 while ( $datensatz = gd_fetch_row($ergebnis) )
     {
     foreach (gd_arr($datensatz) as $feld )

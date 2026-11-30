@@ -172,8 +172,8 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 
 # errechnen von naechster cddbid
 if ($anz_reihen == 0)
-	$feld = "trxx00000000.mp3";
-$feld = substr(gd_str($feld), 4, 8);
+	$feld = "trxx00000000000.mp3";
+$feld = substr(gd_str($feld), 4, 11);
 $feld++;
 $lang = strlen(gd_str($feld));
 $soll = 8 - $lang;
@@ -246,6 +246,7 @@ if ( ($_FILES['datei']['name'] ?? '') <> "" )
             $hochladen = "OK";
 	          $tracknb = 1;
 	          $sourceid = $cddbid;
+	          $sourceid_primnr = 'x000'.$sourceid;
 	          $modified = date("Y-m-d");
 #	          # .mp3
 #	          $n = strlen($_FILES['datei']['name']);
@@ -266,7 +267,7 @@ if ( ($_FILES['datei']['name'] ?? '') <> "" )
 	          if ($extention == ".m4a")
 		          $bitrate = "m4a";
                                           		          
-            $mp3file = "trxx"."$cddbid"."$extention";
+            $mp3file = "trxx"."000"."$cddbid"."$extention";
 	           if ($year == "")
 		            $year=0;
 	           if ($bpm == "")
@@ -295,10 +296,10 @@ if ( ($_FILES['datei']['name'] ?? '') <> "" )
                 die( "Keine Verbindung zu MySQL" );
 
             $abfrage =  "INSERT INTO tracks (artist, title, composer, genre1, genre2, year, lang, type, rating,
-                        length, source, sourceid, tracknb, mp3file, quality, voladjust, lengthfrm, startfrm, bpm,
+                        length, source, sourceid, sourceid_primnr, tracknb, mp3file, quality, voladjust, lengthfrm, startfrm, bpm,
                         lyrics, bitrate, created, modified, backup)
                         values('$artist', '$title', '$composer', '$genre1', '$genre2', '$year', '$lang', '$type', '$rating',
-                        '0', '$source', '$sourceid', '$tracknb', '$mp3file', '0', '0', '0', '0', '$bpm',
+                        '0', '$source', '$sourceid', '$sourceid_primnr', '$tracknb', '$mp3file', '0', '0', '0', '0', '$bpm',
                         NULL, '$bitrate', '$modified', '$modified', NULL)";
               
             $ergebnis = mysqli_query( $link, $abfrage );

@@ -17,11 +17,15 @@ CREATE TABLE `album` (
   `title` varchar(255) default NULL,
   `composer` varchar(255) default NULL,
   `cddbid` varchar(20) NOT NULL default '',
+  `cddbid_primnr` varchar(20) NOT NULL default '',
+  `primnr` varchar(10) NOT NULL default '',  
   `coverimg` varchar(255) default NULL,
   `covertxt` mediumtext,
   `modified` date default NULL,
   `genre` varchar(10) default NULL,
-  PRIMARY KEY  (`cddbid`),
+  KEY `cddbid` (`cddbid`),
+  PRIMARY KEY  (`cddbid_primnr`),
+  KEY `primnr` (`primnr`),
   KEY `artist` (`artist`(10)),
   KEY `title` (`title`(10)),
   KEY `genre` (`genre`),
@@ -35,7 +39,7 @@ CREATE TABLE `album` (
 
 DROP TABLE IF EXISTS `album_fav`;
 CREATE TABLE `album_fav` (
-  `cddbid` varchar(20) NOT NULL default '',
+  `cddbid_primnr` varchar(20) NOT NULL default '',
   `evaluation` smallint(6) default NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
@@ -562,6 +566,7 @@ CREATE TABLE `tracks` (
   `length` smallint(5) unsigned default NULL,
   `source` tinyint(3) unsigned default NULL,
   `sourceid` varchar(20) default NULL,
+  `sourceid_primnr` varchar(20) NOT NULL default '',
   `tracknb` tinyint(3) unsigned default NULL,
   `mp3file` varchar(255) default NULL,
   `quality` tinyint(3) default NULL,
@@ -586,6 +591,7 @@ CREATE TABLE `tracks` (
   KEY `type` (`type`),
   KEY `rating` (`rating`),
   KEY `sourceid` (`sourceid`),
+  KEY `sourceid_primnr` (`sourceid_primnr`),
   KEY `artist` (`artist`(10))
 ) ENGINE=MyISAM AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
 
@@ -599,7 +605,7 @@ CREATE TABLE `fav_temp` (
   `artist` varchar(255) DEFAULT NULL,
   `title` varchar(255) DEFAULT NULL,
   `composer` varchar(255) DEFAULT NULL,
-  `cddbid` varchar(20) NOT NULL,
+  `cddbid_primnr` varchar(20) NOT NULL,
   `coverimg` varchar(255) DEFAULT NULL,
   `covertxt` mediumtext DEFAULT NULL,
   `modified` date DEFAULT NULL,

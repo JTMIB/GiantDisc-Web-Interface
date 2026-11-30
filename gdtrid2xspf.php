@@ -25,6 +25,9 @@ $prPlaylist = $_GET['prPlaylist'] ?? null;
 #if(isset($mp3f)){
 #  $mp3path = full_mp3_fname($mp3f);
 #}
+if(isset($mp3f)){
+  $mp3path = full_mp3_fname($mp3f);
+}
 
 
 $httphost = $_SERVER["HTTP_HOST"] ?? null;
@@ -53,7 +56,7 @@ if (strcmp(gd_str($playtp), "pr")==0 && !isset($prAlbum)){
 
  $abfrage = "SELECT tracks.length, tracks.artist, tracks.title, tracks.mp3file
   FROM tracks, playlistitem
-  WHERE playlistitem.playlist = $prPlaylist AND playlistitem.trackid = tracks.id";
+  WHERE playlistitem.playlist = $prPlaylist AND playlistitem.trackid = tracks.id ORDER BY playlistitem.tracknumber";
  $recset = mysqli_query ( $link, $abfrage);
   
    header("Content-disposition: inline; filename=playlist-$prPlaylist.xspf");
@@ -132,13 +135,13 @@ exit;
 ##########################################################################
 ### VLC Playlist for album - XSPF
 #if(isset($prAlbum))
-if($prAlbum = 1)
+if(isset($prAlbum))
 {
 #Album und Titel für Dateiname
 $link =  mysqli_connect( MYSQL_HOST, MYSQL_USER, MYSQL_PASS, MYSQL_DB );
   if ( ! $link )
       die( "Keine Verbindung zu MySQL" );
-  $abfrage="SELECT artist, title FROM album WHERE cddbid ='".$albid."'";
+  $abfrage="SELECT artist, title FROM album WHERE cddbid_primnr ='".$albid."'";
   $ergebnis = mysqli_query ( $link, $abfrage);
   $anz_reihen = gd_affected($link);
   while($reihe = mysqli_fetch_assoc($ergebnis)) {
@@ -159,7 +162,7 @@ mysqli_close( $link );
 $link =  mysqli_connect( MYSQL_HOST, MYSQL_USER, MYSQL_PASS, MYSQL_DB );
   if ( ! $link )
       die( "Keine Verbindung zu MySQL" );
-  $sql="SELECT * FROM tracks WHERE sourceid='".$albid."' ORDER BY tracknb ";
+  $sql="SELECT * FROM tracks WHERE sourceid_primnr='$albid' ORDER BY tracknb ";
   $recset = mysqli_query ( $link, $sql);
 
    header("Content-disposition: inline; filename=playlist-$artist-$title.xspf");
@@ -193,10 +196,10 @@ $link =  mysqli_connect( MYSQL_HOST, MYSQL_USER, MYSQL_PASS, MYSQL_DB );
    print "			<location>http://$httphost";
         print "/music/";
         print "$mp3path";
-        print "/$row[mp3file]</location>\n";
-   print "			<title>$row[title]</title>\n";
-   print "			<creator>$row[artist]</creator>\n";
-   print "			<duration>$row[length]000</duration>\n";
+        print "/{$row['mp3file']}</location>\n";
+   print "			<title>{$row['title']}</title>\n";
+   print "			<creator>{$row['artist']}</creator>\n";
+   print "			<duration>{$row['length']}000</duration>\n";
    print "			<extension application=\"http://www.videolan.org/vlc/playlist/0\">\n";
    print "				<vlc:id>$id_titel</vlc:id>\n";
    $id_titel++;

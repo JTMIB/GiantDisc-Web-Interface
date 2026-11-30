@@ -27,17 +27,19 @@ print_header ("settings", "", "$cgi_dir", "$char_set", $output135, $output136, $
       die( "Keine Verbindung zu MySQL" );
 
 ## Variablen aus Browser-Zeile
-$cddbid=$_GET['cddbid'] ?? null;
+$cddbid=$_GET['cddbid'] ?? $_GET['cddbid_primnr'] ?? null;
       
-$recset = mysqli_query ( $link, "SELECT artist, title, composer, cddbid, coverimg, covertxt, modified, genre FROM album WHERE cddbid = '$cddbid' ");
+$recset = mysqli_query ( $link, "SELECT artist, title, composer, cddbid, cddbid_primnr, coverimg, covertxt, modified, genre FROM album WHERE (cddbid = '$cddbid' OR cddbid_primnr = '$cddbid') ");
 
 
+$cddbid_primnr = '';
 while($row = gd_fetch_object($recset))
    {
    $artist = $row->artist;
    $title = $row->title;
    $composer = $row->composer;
    $cddbid = $row->cddbid;
+   $cddbid_primnr = $row->cddbid_primnr;
    $coverimg = $row->coverimg;
    $covertxt = $row->covertxt;
    $modified = $row->modified;
@@ -53,6 +55,7 @@ print "<tr><td align=\"right\">$output032:</td><td> </td><td>$artist</td></tr>";
 print "<tr><td align=\"right\">$output095:</td><td> </td><td>$title</td></tr>";
 print "<tr><td align=\"right\">$output096:</td><td> </td><td>$composer</td></tr>";
 print "<tr><td align=\"right\">$output097:</td><td> </td><td>$cddbid</td></tr>";
+print "<tr><td align=\"right\">DiscID-Prim:</td><td> </td><td>$cddbid_primnr</td></tr>";
 print "<tr><td align=\"right\">$output098:</td><td> </td><td>$covertxt</td></tr>";
 print "<tr><td align=\"right\">$output099:</td><td> </td><td>$modified</td></tr>";
 print "<tr><td align=\"right\">$output100:</td><td> </td><td>";
@@ -82,7 +85,7 @@ if ($coverimg == "")
     print "<form enctype=\"multipart/form-data\" action=\"cover_upload.php\" method=\"post\">";
 
     print "<input name=\"datei\" size=\"60\" type=\"file\" accept=\".jpg, .jpeg, .gif\">";
-    print "<input type=hidden name=cddbid value='$cddbid' size=8 maxlength=8>";
+    print "<input type=hidden name=cddbid_primnr value='$cddbid_primnr' size=12 maxlength=12>";
     print "<br>";
     print "<input type=\"submit\" value=\"&nbsp;&nbsp;$output101&nbsp;&nbsp;\">";
 
@@ -95,7 +98,7 @@ else
     
     print "<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
     print "<small>$output107</small><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"javascript:
-    if (confirm('$output106')){location.href='cover_delete.php?cddbid=$cddbid&artist=$artist&title=$title'}\"><img border=\"0\" src=\"img/drop.png\" width=\"45\" title=\"$output107\"></a>";
+    if (confirm('$output106')){location.href='cover_delete.php?cddbid_primnr=$cddbid_primnr&artist=$artist&title=$title'}\"><img border=\"0\" src=\"img/drop.png\" width=\"45\" title=\"$output107\"></a>";
 
 print "</td>";
 print "<td> &nbsp; &nbsp; &nbsp;</td>";
@@ -105,7 +108,7 @@ print "</td>";
 print "<td> &nbsp; &nbsp; &nbsp;</td>";
 
 print "<td>";
-$abfrage_stern = mysqli_query( $link,"SELECT evaluation FROM album_fav WHERE cddbid LIKE '%$cddbid%'" );
+$abfrage_stern = mysqli_query( $link,"SELECT evaluation FROM album_fav WHERE cddbid_primnr LIKE '%$cddbid_primnr%'" );
 
 $anz_reihen_stern = gd_num_rows($abfrage_stern);
 if ( $anz_reihen_stern >= 1 )
@@ -128,7 +131,7 @@ else
 print "<span class=\"star\" style=\"width: 250px; margin: 0px;\"";
 ?>
 onmouseover="removeActive(this);" onmouseout="resetActive();">
-<?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=1&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
+<?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=1&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
  <!-- 2. Stern -->
 <?php
 if ($feld >= 2)
@@ -136,7 +139,7 @@ if ($feld >= 2)
 else
  print "<span class=\"star\" style=\"width: 200px;\">";
 ?>
- <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=2&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
+ <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=2&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
   <!-- 3. Stern -->
 <?php
 if ($feld >= 3)
@@ -144,7 +147,7 @@ if ($feld >= 3)
 else
   print "<span class=\"star\" style=\"width: 150px;\">";
 ?>
-  <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=3&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
+  <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=3&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
    <!-- 4. Stern -->
 <?php
 if ($feld >= 4)
@@ -152,7 +155,7 @@ if ($feld >= 4)
 else
    print "<span class=\"star\" style=\"width: 100px;\">";
 ?>
-   <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=4&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
+   <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=4&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
     <!-- 5. Stern -->
 <?php
 if ($feld >= 5)
@@ -160,7 +163,7 @@ if ($feld >= 5)
 else
     print "<span class=\"star\" style=\"width: 50px;\">";
 ?>
-    <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=5&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
+    <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=5&action=update\"><span class=\"spacer\">&nbsp;</span></a>";?>
     <!-- 5. Stern Ende-->
     </span>
    <!-- 4. Stern Ende-->
@@ -183,19 +186,19 @@ else
 <!-- 1. Stern -->
 <span class="star" style="width: 250px; margin: 0px;"
 onmouseover="removeActive(this);" onmouseout="resetActive();">
-<?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=1&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
+<?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=1&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
  <!-- 2. Stern -->
  <span class="star" style="width: 200px;">
- <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=2&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
+ <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=2&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
   <!-- 3. Stern -->
   <span class="star" style="width: 150px;">
-  <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=3&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
+  <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=3&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
    <!-- 4. Stern -->
    <span class="star" style="width: 100px;">
-   <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=4&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
+   <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=4&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
     <!-- 5. Stern -->
     <span class="star" style="width: 50px;">
-    <?php print"<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=5&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
+    <?php print"<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=5&action=set\"><span class=\"spacer\">&nbsp;</span></a>";?>
     <!-- 5. Stern Ende-->
     </span>
    <!-- 4. Stern Ende-->
@@ -215,7 +218,7 @@ print "</td>";
 if ( $anz_reihen_stern >= 1 )
     {
     print "<td>";
-    print "<a href=\"fav_rat.php?cddbid=$cddbid&evaluation=0&action=delete\"><img border=\"0\" src=\"img/drop.png\" width=\"45\" title=\"$output082\"></a>";
+    print "<a href=\"fav_rat.php?cddbid_primnr=$cddbid_primnr&evaluation=0&action=delete\"><img border=\"0\" src=\"img/drop.png\" width=\"45\" title=\"$output082\"></a>";
     print "</td>";
     }
 
