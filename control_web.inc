@@ -73,10 +73,16 @@ $riptxt = "rip.txt";
 $gnudb = "yes";
 
 # open www.freedb.org (yes or no)
-$freedb = "yes";
+$freedb = "no";
 
 # open www.TrackType.org (yes or no)
 $tracktype = "no";
+
+# open www.Discogs.com (yes or no)
+$discogs = "yes";
+
+# open www.musik-sammler.de (yes or no)
+$musiksammler = "yes";
 
 # prefered format
 #$prefc = "mp3";

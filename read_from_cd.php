@@ -28,9 +28,7 @@ $title = $_GET['title'] ?? '';
 
 
 
-#$host = getenv(HTTP_HOST);
 $host = getenv('HTTP_HOST');
-#$requ = getenv(REQUEST_URI);
 $requ = getenv('REQUEST_URI');
 $wort = strtok($requ, "?");
 $a = 0;
@@ -88,6 +86,9 @@ if ($schritt == 5)
 if ($schritt == 6)
 #	print_head ("fin", "$cgi_dir", "$host", "$requ");
 	print_header ("fin", "", "$cgi_dir", "$char_set", $output135, $output136, $output137, $output138, "$host", "$requ");	
+
+if ($schritt == 7)
+	print_header ("record", "", "$cgi_dir", "$char_set", $output135, $output136, $output137, $output138, "$host", "$requ");
 	
 if ($schritt < 4)
 #	print_head ("record", "$cgi_dir", "$host", "$requ");
@@ -146,6 +147,7 @@ case 1:
 ## Variablen aus Browser-Zeile
 $sourceid=$_GET['sourceid'] ?? null;
 $anz_track=$_GET['anz_track'] ?? null;
+$primnr=$_GET['primnr'] ?? $_POST['primnr'] ?? null;
 
 if ($sourceid == "noaudiodiskfound" or $anz_track == "0")
 	{
@@ -168,21 +170,24 @@ else
 #	mysqli_close($link);
 	
 
-if ($anz_album != 0)
+if ($anz_album != 0 and strlen(gd_str($primnr)) == 0)
 	{
 	$album_artist = '';
 	$album_title = '';
 	$album_primnr = '';
 	$album_cddbid_primnr = '';
+	$primnr_max = 0;
 	while ( $alb = gd_fetch_array($ergebnis) )
 		{
 		$album_artist = gd_str($alb["artist"] ?? '');
 		$album_title = gd_str($alb["title"] ?? '');
 		$album_primnr = gd_str($alb["primnr"] ?? '');
 		$album_cddbid_primnr = gd_str($alb["cddbid_primnr"] ?? '');
+		if (intval($album_primnr) > $primnr_max) { $primnr_max = intval($album_primnr); }
 		print "<p>$output023 <b>$sourceid</b> &nbsp;/&nbsp; $output164 $album_primnr &nbsp;/&nbsp; ";
 		print "<b>$album_artist</b> &nbsp;-&nbsp; <i><a href=\"browse.php?l0=thisalb&albid=$album_cddbid_primnr\">$album_title</a></i> &nbsp; $output024</p>";
 		}
+	$primnr_neu = sprintf('%03d', $primnr_max + 1);
 
   print "<p>$output025</p>";
 	
@@ -191,10 +196,10 @@ if ($anz_album != 0)
 	print "<tr><td class=\"menuactive\"><a class=\"menuinactive\" href=\"index.php\">$output165</a></td>";
 	print "<td>&nbsp; &nbsp; &nbsp;</td>";
 	# Nein - nicht überschreiben, sondern neuer Datenbankeintrag
-  print "<td class=\"menuactive\"><a class=\"menuinactive\" href=\"index.php\" title=\"$output166\">$output022</a></td>";
+  print "<td class=\"menuactive\"><a class=\"menuinactive\" href=\"read_from_cd.php?schritt=1&sourceid=$sourceid&anz_track=$anz_track&primnr=$primnr_neu\" title=\"$output166\">$output022</a></td>";
 	print "<td>&nbsp; &nbsp; &nbsp;</td>";
 	# Ja - überschreiben, welcher Datenbankeintrag
-	print "<td class=\"menuactive\"><a class=\"menuinactive\" href=\"read_from_cd.php?schritt=2&sourceid=$sourceid&anz_track=$anz_track\" title=\"$output167\">$output021</a></td></tr>";
+	print "<td class=\"menuactive\"><a class=\"menuinactive\" href=\"read_from_cd.php?schritt=7&sourceid=$sourceid&anz_track=$anz_track\" title=\"$output167\">$output021</a></td></tr>";
 
 	print "</table>";
 
@@ -231,8 +236,9 @@ if ( $ergebnis )
 #	track_temp();
 #	album_temp();
 	$modified = date("Y-m-d");
-$cddbid_primnr = '0000'.$sourceid;
-$sourceid_primnr = '0000'.$sourceid;
+	if (strlen(gd_str($primnr)) == 0) { $primnr = '000'; }
+$cddbid_primnr = '0'.$primnr.$sourceid;
+$sourceid_primnr = '0'.$primnr.$sourceid;
 
 ###  Sonderzeichen tauschen
   $artist = str_replace("'","&#39;",$artist);
@@ -240,7 +246,7 @@ $sourceid_primnr = '0000'.$sourceid;
 
 if ($var_album_temp == 0)
   {	
-  $ergebnis = mysqli_query( $link, "INSERT INTO album_temp (artist, title, composer, cddbid, cddbid_primnr, primnr, coverimg, covertxt, modified, genre) values('', '', '', '$sourceid', '$cddbid_primnr', '000', '', '', '$modified', '')" );
+  $ergebnis = mysqli_query( $link, "INSERT INTO album_temp (artist, title, composer, cddbid, cddbid_primnr, primnr, coverimg, covertxt, modified, genre) values('', '', '', '$sourceid', '$cddbid_primnr', '$primnr', '', '', '$modified', '')" );
   }
 
 if ($var_album_temp == 0)
@@ -253,7 +259,7 @@ if ($var_album_temp == 0)
 #		$ergebnis = mysqli_query($link, "INSERT INTO tracks_temp (artist, title, type, rating, length, source, sourceid, tracknb, mp3file, lyrics, created, modified)
 #							values('aritst', 'track$x', '1', '1', '0', '0', '$sourceid', '$x', 'tr0x$sourceid-$x.$prefc', 'NULL', '$modified', '$modified')" );
 		$ergebnis = mysqli_query( $link, "INSERT INTO tracks_temp (artist, title, type, rating, length, source, sourceid, sourceid_primnr, tracknb, mp3file, lyrics, created, modified)
-							values('aritst', 'track$x', '1', '1', '0', '0', '$sourceid', '$sourceid_primnr', '$x', 'tr0x000$sourceid-$x.$prefc', 'NULL', '$modified', '$modified')" );
+							values('aritst', 'track$x', '1', '1', '0', '0', '$sourceid', '$sourceid_primnr', '$x', 'tr0x$primnr$sourceid-$x.$prefc', 'NULL', '$modified', '$modified')" );
 
 		$x++;
 		}
@@ -427,7 +433,7 @@ if ($gnudb == "yes")
 	{
 	print "<td><a href=http://gnudb.org/search/";
 	print " target=\"gnudb\" >
-	<img src=\"img/gnudb.gif\" height=\"72\" border=\"0\" align=\"right\">
+	<img src=\"img/gnudb.gif\" height=\"72\" border=\"0\" align=\"right\" title=\"gnudb.org\"> 
 	</a></td>";
 	}
 
@@ -448,7 +454,23 @@ if ($tracktype == "yes")
 	</a></td>";
 	}
 
-	print "<td><b>&nbsp; &nbsp; &nbsp; &nbsp; $sourceid</b></td>";
+if ($discogs == "yes")
+	{
+	print "<td><a href=https://www.discogs.com/de/search?q=&type=all";
+	print " target=\"discogs\" >
+	<img src=\"img/discogs.jpg\" height=\"72\" border=\"0\" align=\"right\" title=\"Discogs\"> 
+	</a></td>";
+	}
+
+if ($musiksammler == "yes")
+	{
+	print "<td><a href=https://www.musik-sammler.de/search/?query=";
+	print " target=\"musiksammler\" >
+	<img src=\"img/musik-sammler.gif\" height=\"72\" border=\"0\" align=\"right\" title=\"Musik-Sammler\"> 
+	</a></td>";
+	}
+
+	print "<td>&nbsp; &nbsp; &nbsp; &nbsp; <b>Disc ID: $sourceid</b></td>";
 
 print "</tr>";
 print "<tr><td><input type=checkbox name=def_lang checked value='true'> language</td>";
@@ -463,6 +485,7 @@ print "</td></tr></table>";
 
 print "<input type=hidden name=cddbid value='$sourceid' size=8 maxlength=8>";
 print "<input type=hidden name=anz_track value='$anz_track' size=8 maxlength=2>";
+	print "<input type=hidden name=primnr value='$primnr' size=3 maxlength=3>";
 print "<input type=hidden name=schritt value='3'>";
 #print "<input type=hidden name=Folder value=$strSelFolder>";
 
@@ -475,19 +498,74 @@ print "</form>";
 break;
 
 
-case 2:
+case 7:
 
 ## Variablen aus Browser-Zeile
 $sourceid=$_GET['sourceid'] ?? null;
 $anz_track=$_GET['anz_track'] ?? null;
 
+#Welchen vorhandenen Eintrag ueberschreiben?
+$ergebnis = mysqli_query( $link , "SELECT primnr, artist, title, cddbid_primnr FROM album WHERE cddbid LIKE '$sourceid' ORDER BY primnr" );
+
+print "<p>$output168<p>";
+
+print "<form action=\"read_from_cd.php\" method=get>";
+print "<table>";
+while ( $alb = gd_fetch_array($ergebnis) )
+	{
+	$album_primnr = gd_str($alb["primnr"] ?? '');
+	$album_artist = gd_str($alb["artist"] ?? '');
+	$album_title = gd_str($alb["title"] ?? '');
+	print "<tr><td><input type=radio name=primnr value=\"$album_primnr\"></td>";
+	print "<td><b>$sourceid</b> &nbsp;/&nbsp; $output164 $album_primnr &nbsp;/&nbsp; ";
+	print "<b>$album_artist</b> &nbsp;-&nbsp; <i>$album_title</i></td></tr>";
+	}
+print "</table>";
+print "<input type=hidden name=schritt value='2'>";
+print "<input type=hidden name=sourceid value='$sourceid' size=8 maxlength=8>";
+print "<input type=hidden name=anz_track value='$anz_track' size=8 maxlength=2>";
+print "<br>";
+# Ausführen
+print "<input type=submit value=\"$output169\">";
+print "</form>";
+
+  # Abbrechen
+  print "<table>";
+	print "<tr><td class=\"menuactive\"><a class=\"menuinactive\" href=\"index.php\">$output165</a></td></tr>";
+  print "</table>";
+
+break;
+
+case 2:
+
+## Variablen aus Browser-Zeile
+$sourceid=$_GET['sourceid'] ?? null;
+$anz_track=$_GET['anz_track'] ?? null;
+$primnr=$_GET['primnr'] ?? $_POST['primnr'] ?? null;
+
 track_temp();
 album_temp();
 $modified = date("Y-m-d");
-$ergebnis = mysqli_query( $link , "INSERT INTO album_temp SELECT * FROM album WHERE cddbid = '$sourceid'" );
+if (strlen(gd_str($primnr)) == 0)
+	{
+	$ergebnis = mysqli_query( $link , "SELECT primnr FROM album WHERE cddbid = '$sourceid' ORDER BY primnr LIMIT 1" );
+	while ( $datensatz = gd_fetch_row($ergebnis) )
+		{
+		foreach (gd_arr($datensatz) as $feld )
+			{
+			$primnr = gd_str($feld);
+			}
+		}
+	}
+$ergebnis = mysqli_query( $link , "INSERT INTO album_temp SELECT * FROM album WHERE cddbid = '$sourceid' AND primnr = '$primnr'" );
 $ergebnis = mysqli_query( $link , "UPDATE album_temp SET modified = '$modified'" );
 
-$ergebnis = mysqli_query( $link , "INSERT INTO tracks_temp SELECT * FROM tracks WHERE sourceid = '$sourceid'" );
+$cddbid_primnr = '0'.$primnr.$sourceid;
+$ergebnis = mysqli_query( $link , "INSERT INTO tracks_temp SELECT * FROM tracks WHERE sourceid = '$sourceid' AND sourceid_primnr = '$cddbid_primnr'" );
+if (gd_affected($link) == 0)
+	{
+	$ergebnis = mysqli_query( $link , "INSERT INTO tracks_temp SELECT * FROM tracks WHERE sourceid = '$sourceid'" );
+	}
 
 for ( $a = 1; $a <= $anz_track; $a++)
 	{
@@ -669,7 +747,7 @@ if ($gnudb == "yes")
 	{
 	print "<td><a href=http://gnudb.org/search/";
 	print " target=\"gnudb\" >
-	<img src=\"img/gnudb.gif\" height=\"72\" border=\"0\" align=\"right\">
+	<img src=\"img/gnudb.gif\" height=\"72\" border=\"0\" align=\"right\" title=\"gnudb.org\"> 
 	</a></td>";
 	}
 
@@ -690,7 +768,23 @@ if ($tracktype == "yes")
 	</a></td>";
 	}
 
-	print "<td>&nbsp; &nbsp; &nbsp; &nbsp; <b>$sourceid</b></td>";
+if ($discogs == "yes")
+	{
+	print "<td><a href=https://www.discogs.com/de/search?q=&type=all";
+	print " target=\"discogs\" >
+	<img src=\"img/discogs.jpg\" height=\"72\" border=\"0\" align=\"right\" title=\"Discogs\"> 
+	</a></td>";
+	}
+
+if ($musiksammler == "yes")
+	{
+	print "<td><a href=https://www.musik-sammler.de/search/?query=";
+	print " target=\"musiksammler\" >
+	<img src=\"img/musik-sammler.gif\" height=\"72\" border=\"0\" align=\"right\" title=\"Musik-Sammler\"> 
+	</a></td>";
+	}
+	
+	print "<td>&nbsp; &nbsp; &nbsp; &nbsp; <b>Disc ID: $sourceid</b></td>";
 
 print "</tr>";
 
@@ -706,6 +800,7 @@ print "</td></tr></table>";
 
 print "<input type=hidden name=cddbid value='$sourceid' size=8 maxlength=8>";
 print "<input type=hidden name=anz_track value='$anz_track' size=8 maxlength=2>";
+	print "<input type=hidden name=primnr value='$primnr' size=3 maxlength=3>";
 print "<input type=hidden name=schritt value='3'>";
 
 #print "<input type=hidden name=Folder value=$strSelFolder>";
@@ -739,7 +834,8 @@ $def_lang=$_GET['def_lang'] ?? null;
 $def_rating=$_GET['def_rating'] ?? null;
 $def_source=$_GET['def_source'] ?? null;
 $cddbid=$_GET['cddbid'] ?? null;
-$cddbid_primnr = '0000'.$cddbid;
+$primnr=$_GET['primnr'] ?? $_POST['primnr'] ?? '000';
+$cddbid_primnr = '0'.$primnr.$cddbid;
 $anz_track=$_GET['anz_track'] ?? null;
 $lfn_track=$_GET['lfn_track'] ?? null;
 
@@ -1037,7 +1133,7 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 			$title = $feld;
 			if ($b < 10)
 				{
-				fwrite( $fp, "rm $mp3dir/tr0x000$cddbid-$b.*\n");
+				fwrite( $fp, "rm $mp3dir/tr0x$primnr$cddbid-$b.*\n");
 				###  Sonderzeichen zurück tauschen
 				$artist = str_replace("&#39;","'",$artist);
 				$title = str_replace("&#39;","'",$title);
@@ -1066,7 +1162,7 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
                $bitrate= "aac -b:a 96k";
                }                                                            
 #					fwrite( $fp, "ffmpeg -i $tempdir/track0$b.wav -c:a $bitrate  -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" metadata date=\"$year\" --metadata track=\"$b\" $mp3dir/tr0x$cddbid-$b.m4a\n");
-					fwrite( $fp, "ffmpeg -i $tempdir/track0$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x000$cddbid-$b.m4a\n");
+					fwrite( $fp, "ffmpeg -i $tempdir/track0$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x$primnr$cddbid-$b.m4a\n");
 					}
 # ffmpeg -i /var/www/html/music/00/track01.wav -c:a alac -metadata title="roughboys" -metadata artist="PETE TOWNSHEND" -metadata album="thebestofpetetownshend" -metadata track="1" -metadata date="1996" /var/www/html/music/00/track01_alac.m4a					
 				
@@ -1074,7 +1170,7 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 				if ($prefc == "opus")
 					{
 #					fwrite( $fp, "opusenc $tempdir/track0$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$cddbid-$b.ogg\n");
-					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track0$b.wav $mp3dir/tr0x000$cddbid-$b.opus\n");
+					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track0$b.wav $mp3dir/tr0x$primnr$cddbid-$b.opus\n");
 					}
 # opusenc --bitrate 256 --album "Goldeneye" --artist "Tina Turner" --title "Goldeneye" track01.wav track01.opus
 
@@ -1083,51 +1179,51 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 					{
 					if ($id3tag == "yes")
 						{
-						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$primnr$cddbid-$b.ogg\n");
 						}
 					else
 						{
-						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track0$b.wav -q $bitrate -o $mp3dir/tr0x$primnr$cddbid-$b.ogg\n");
 						}
 					}
 				# for lame and notlame (mp3))
 				if ($prefc == "mp3")
 					{
-					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track0$b.wav $mp3dir/tr0x000$cddbid-$b.mp3\n");
+					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track0$b.wav $mp3dir/tr0x$primnr$cddbid-$b.mp3\n");
 					if ($id3tag == "yes")
-						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x000$cddbid-$b.mp3\n");
+						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x$primnr$cddbid-$b.mp3\n");
 					}
 				# for flac
 				if ($prefc == "flac")
 					{
-					fwrite( $fp, "flac -$bitrate $tempdir/track0$b.wav -o $mp3dir/tr0x000$cddbid-$b.flac\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
+					fwrite( $fp, "flac -$bitrate $tempdir/track0$b.wav -o $mp3dir/tr0x$primnr$cddbid-$b.flac\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
 					}
-				fwrite( $fp, "chmod 666 $mp3dir/tr0x000$cddbid-$b.*\n");
-        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x000$cddbid-$b.*\n");	
+				fwrite( $fp, "chmod 666 $mp3dir/tr0x$primnr$cddbid-$b.*\n");
+        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x$primnr$cddbid-$b.*\n");	
 				fwrite( $fp, "rm $tempdir/track0$b.wav\n");
 #				fwrite( $fp, "rm /home/music/00/track0$b.inf\n");
 #				fwrite( $fp, "rm /home/music/00/track0$b.cddb\n");
 				}
 			else
 				{
-				fwrite( $fp, "rm $mp3dir/tr0x000$cddbid-$b.*\n");
+				fwrite( $fp, "rm $mp3dir/tr0x$primnr$cddbid-$b.*\n");
 
 				# for ffmpeg (M4A)
 				if ($prefc == "m4a")
 					{
 #					fwrite( $fp, "ffmpeg -i $tempdir/track$b.wav -c:a $bitrate  -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" metadata date=\"$year\" --metadata track=\"$b\" $mp3dir/tr0x$cddbid-$b.m4a\n");
-					fwrite( $fp, "ffmpeg -i $tempdir/track$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x000$cddbid-$b.m4a\n");
+					fwrite( $fp, "ffmpeg -i $tempdir/track$b.wav -c:a $bitrate -metadata album=\"$album\" -metadata artist=\"$artist\" -metadata title=\"$title\" -metadata date=\"$year\" -metadata track=\"$b\" $mp3dir/tr0x$primnr$cddbid-$b.m4a\n");
 					}
         # for opusenc (opus)
 				if ($prefc == "opus")
 					{
 #					fwrite( $fp, "opusenc $tempdir/track$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$cddbid-$b.ogg\n");
-					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track$b.wav $mp3dir/tr0x000$cddbid-$b.opus\n");
+					fwrite( $fp, "opusenc --bitrate $bitrate --album \"$album\" --artist \"$artist\" --title \"$title\" --date \"$year\" $tempdir/track$b.wav $mp3dir/tr0x$primnr$cddbid-$b.opus\n");
 					}
                     				
 				# for oggenc (ogg)
@@ -1135,32 +1231,32 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 					{
 					if ($id3tag == "yes")
 						{
-						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate  -l \"$album\" -a \"$artist\" -t \"$title\" -d \"$year\" -N \"$b\" -o $mp3dir/tr0x$primnr$cddbid-$b.ogg\n");
 						}
 					else
 						{
-						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate -o $mp3dir/tr0x000$cddbid-$b.ogg\n");
+						fwrite( $fp, "oggenc $tempdir/track$b.wav -q $bitrate -o $mp3dir/tr0x$primnr$cddbid-$b.ogg\n");
 						}
 					}
 				# for lame and notlame (mp3))	
 				if ($prefc == "mp3")
 					{
-					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track$b.wav $mp3dir/tr0x000$cddbid-$b.mp3\n");
+					fwrite( $fp, "$encoder -S -h -b $bitrate $tempdir/track$b.wav $mp3dir/tr0x$primnr$cddbid-$b.mp3\n");
 					if ($id3tag == "yes")
-						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x000$cddbid-$b.mp3\n");
+						fwrite( $fp, "mp3info -l \"$album\" -a \"$artist\" -t \"$title\" -y \"$year\" -n \"$b\" $mp3dir/tr0x$primnr$cddbid-$b.mp3\n");
 					}
 				# for flac
 				if ($prefc == "flac")
 					{
-					fwrite( $fp, "flac -$bitrate $tempdir/track$b.wav -o $mp3dir/tr0x000$cddbid-$b.flac\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
-					fwrite( $fp, "metaflac $mp3dir/tr0x000$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
+					fwrite( $fp, "flac -$bitrate $tempdir/track$b.wav -o $mp3dir/tr0x$primnr$cddbid-$b.flac\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=ALBUM=\"$album\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=ARTIST=\"$artist\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=TITLE=\"$title\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=YEAR=\"$year\"\n");
+					fwrite( $fp, "metaflac $mp3dir/tr0x$primnr$cddbid-$b.flac --set-tag=TRACKNUMBER=\"$b\"\n");
 					}
-				fwrite( $fp, "chmod 666 $mp3dir/tr0x000$cddbid-$b.*\n");
-        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x000$cddbid-$b.*\n");
+				fwrite( $fp, "chmod 666 $mp3dir/tr0x$primnr$cddbid-$b.*\n");
+        fwrite( $fp, "chown nobody:nogroup $mp3dir/tr0x$primnr$cddbid-$b.*\n");
 				fwrite( $fp, "rm $tempdir/track$b.wav\n");
 #				fwrite( $fp, "rm /home/music/00/track$b.inf\n");
 #				fwrite( $fp, "rm /home/music/00/track$b.cddb\n");
@@ -1184,6 +1280,7 @@ else
 	print "<input type=hidden name=cddbid value='$cddbid' size=8 maxlength=8>";
 	print "<input type=hidden name=anz_track value='$anz_track' size=8 maxlength=2>";
 	print "<input type=hidden name=lfn_track value='$lfn_track' size=8 maxlength=2>";
+	print "<input type=hidden name=primnr value='$primnr' size=3 maxlength=3>";
 	print "<input type=hidden name=schritt value='3'>";
 	#print "<input type=hidden name=Folder value=$strSelFolder>";
 	print "</form>";
@@ -1222,6 +1319,7 @@ break;
 
 case 4:
 #temporaere Album-Tabelle und Track-Tabelle kopieren/updaten
+$primnr=$_GET['primnr'] ?? $_POST['primnr'] ?? null;
 $ergebnis = mysqli_query( $link , "SELECT cddbid FROM album_temp" );
 $anz_felder = gd_num_fields($ergebnis);
 while ( $datensatz = gd_fetch_row($ergebnis) )
@@ -1232,16 +1330,36 @@ while ( $datensatz = gd_fetch_row($ergebnis) )
 		$sourceid = $feld;
 		}
 	}
+$ergebnis = mysqli_query( $link , 'SELECT primnr FROM album_temp' );
+while ( $datensatz = gd_fetch_row($ergebnis) )
+	{
+	foreach (gd_arr($datensatz) as $feld )
+		{
+		$primnr = gd_str($feld);
+		}
+	}
+$sourceid_primnr = '';
+$ergebnis = mysqli_query( $link , 'SELECT sourceid_primnr FROM tracks_temp' );
+while ( $datensatz = gd_fetch_row($ergebnis) )
+	{
+	foreach (gd_arr($datensatz) as $feld )
+		{
+		$sourceid_primnr = gd_str($feld);
+		}
+	}
+if (strlen(gd_str($sourceid_primnr)) == 0) { $sourceid_primnr = '0'.$primnr.$sourceid; }
 	
 $ergebnis = mysqli_query( $link , "SELECT cddbid FROM album WHERE cddbid LIKE '$sourceid'" );
 $anz_reihen = gd_num_rows($ergebnis);
+$ergebnis = mysqli_query( $link , "SELECT cddbid FROM album WHERE cddbid = '$sourceid' AND primnr = '$primnr'" );
+$anz_primnr = gd_num_rows($ergebnis);
 
 #print "<br>";
 #print $anz_reihen;
 #print "<br>";
 
 
-if ($anz_reihen == 0)
+if ($anz_reihen == 0 or $anz_primnr == 0)
 	{
 	$ergebnis = mysqli_query( $link , "INSERT INTO album SELECT * FROM album_temp" );
 
@@ -1379,7 +1497,7 @@ $ergebnis = mysqli_query ( $link , "UPDATE tracks SET "
 							."bitrate = \"$bitrate\", "
 							."created = \"$created\", "
 							."modified = CURDATE() "
-							."WHERE sourceid = '$sourceid' AND  tracknb = '$a'");
+							."WHERE sourceid = '$sourceid' AND sourceid_primnr = '$sourceid_primnr' AND  tracknb = '$a'");
 							
 	$a++;
 	}
@@ -1424,7 +1542,7 @@ $ergebnis = mysqli_query ( $link , "UPDATE album SET "
 							."title = \"$title\", "
 							."modified = CURDATE(), "
 							."genre = \"$genre\" "
-							."WHERE cddbid = '$sourceid'");
+							."WHERE cddbid = '$sourceid' AND primnr = '$primnr'");
 
 
 #@exec("/var/www/html/music/00/ripit.sh > /dev/null &");

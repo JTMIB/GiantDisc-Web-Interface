@@ -662,7 +662,12 @@ Noch ein paar Links:
 23.11.2026  Mir ist aufgefallen, dass seit einiger Zeit das Auflisten Einzelner Musikstücke nicht funktioniert.
             In der korrigierten Version mit DeepSeek ist das Problem aber beseitigt.
             
-                        
+17.12.2026  Die letzten Änderungen zum Thema doppelte Disc ID sind jetzt vorgenommen und erfolgreich getestet.
+            Bei der Gelegenheit habe ich noch weitere Links zur Suche von Alben integriert:
+            www.Discogs.com
+            www.musik-sammler.de
+            Alle diese Links sind derzeit in der control_web.inc abschaltbar.
+                                    
             
 --------------------------------------------------------------------
 
