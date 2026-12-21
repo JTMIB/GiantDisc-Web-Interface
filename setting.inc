@@ -12,7 +12,7 @@ $prefc = "mp3";
 ###########################################################################
 # Sprache - language
 $language = "en";
-require "english.inc";
+require "language_english.inc";
 #$language = "de";
 #$language = "en";
 

@@ -123,9 +123,9 @@ if ( $submitted == $output141)
         fwrite($myfile, '$language');
         fwrite($myfile, " = \"$language\";\n");
 if ( $language == "de" )
-        fwrite($myfile, "require \"german_utf8.inc\";\n");
+        fwrite($myfile, "require \"language_german_utf8.inc\";\n");
 if ( $language == "en" )
-        fwrite($myfile, "require \"english.inc\";\n");        
+        fwrite($myfile, "require \"language_english.inc\";\n");        
         fwrite($myfile, '#$language = "de";'."\n");
         fwrite($myfile, '#$language = "en";'."\n");
 

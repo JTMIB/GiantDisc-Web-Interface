@@ -661,14 +661,26 @@ Noch ein paar Links:
 
 23.11.2026  Mir ist aufgefallen, dass seit einiger Zeit das Auflisten Einzelner Musikstücke nicht funktioniert.
             In der korrigierten Version mit DeepSeek ist das Problem aber beseitigt.
-            
-17.12.2026  Die letzten Änderungen zum Thema doppelte Disc ID sind jetzt vorgenommen und erfolgreich getestet.
-            Bei der Gelegenheit habe ich noch weitere Links zur Suche von Alben integriert:
-            www.Discogs.com
-            www.musik-sammler.de
-            Alle diese Links sind derzeit in der control_web.inc abschaltbar.
-                                    
-            
+                                   
+--------------------------------------------------------------------
+21.12.2029  Tabellen entfernen
+                parameter
+                player
+                playerstate
+                playlog
+                recordingitem
+                tracklistitem
+                webint
+
+21.12.2026  Die Sprachdateien umbenannt:
+            german_ansi.inc  -> language_german_ansi.inc
+            german_utf8.inc  -> language_german_utf8.inc
+            english.inc      -> language_english.inc
+            Die Referenzen in setting.inc (Zeile 15) und setting_write.php (Zeilen 126, 128)
+            angepasst. Alle Funktionen bleiben erhalten.
+
+--------------------------------------------------------------------
+
 --------------------------------------------------------------------
 
 --------------------------------------------------------------------

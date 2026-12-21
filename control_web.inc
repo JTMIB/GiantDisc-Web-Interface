@@ -78,17 +78,6 @@ $freedb = "no";
 # open www.TrackType.org (yes or no)
 $tracktype = "no";
 
-# open www.Discogs.com (yes or no)
-$discogs = "yes";
-
-# open www.musik-sammler.de (yes or no)
-$musiksammler = "yes";
-
-# prefered format
-#$prefc = "mp3";
-#$prefc = "ogg";
-#$prefc = "flac";
-#$prefc = "opus";
 
 # write ID3tag when encoding / schreibe ID3tag wenn codiert wird
 # if your PHP-Version is higher then 5.0.5 please set it to no
