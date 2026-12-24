@@ -15,6 +15,8 @@ $language = "en";
 require "language_english.inc";
 #$language = "de";
 #$language = "en";
+#$language = "it";
+#$language = "ro";
 
 ###########################################################################
 # Browser Zeichensatz

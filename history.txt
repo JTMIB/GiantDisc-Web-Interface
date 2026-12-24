@@ -680,6 +680,10 @@ Noch ein paar Links:
             angepasst. Alle Funktionen bleiben erhalten.
 
 --------------------------------------------------------------------
+23.12.2026  Eine italienische und rumänische Sprachdatei mit Hilfe von ChatGPT erzeugt
+            und integriert. Funktion getestet und den Variablenumfang von $outputxxx um 10 erweitert.
+
+--------------------------------------------------------------------
 
 --------------------------------------------------------------------
 

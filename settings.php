@@ -51,7 +51,7 @@ print "<h3>$output069</h3>
 <h3>$output150</h3>
 <ul>
   <li> <a href=\"http://$host/$phpmyadmin/\" target=\"_blank\">phpMyAdmin</a>
-  <li> <a href=\"database.php\" >Backup & Restore</a>
+  <li> <a href=\"database.php\" >$output172</a>
 </ul>
 
 <hr>

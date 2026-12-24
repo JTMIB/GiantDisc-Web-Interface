@@ -125,10 +125,17 @@ if ( $submitted == $output141)
 if ( $language == "de" )
         fwrite($myfile, "require \"language_german_utf8.inc\";\n");
 if ( $language == "en" )
-        fwrite($myfile, "require \"language_english.inc\";\n");        
+        fwrite($myfile, "require \"language_english.inc\";\n");
+if ( $language == "it" )
+        fwrite($myfile, "require \"language_italian.inc\";\n");
+if ( $language == "ro" )
+        fwrite($myfile, "require \"language_romanian.inc\";\n"); 
+                               
         fwrite($myfile, '#$language = "de";'."\n");
         fwrite($myfile, '#$language = "en";'."\n");
-
+        fwrite($myfile, '#$language = "it";'."\n");
+        fwrite($myfile, '#$language = "ro";'."\n");
+        
         fwrite($myfile, "\n");
         fwrite($myfile, "###########################################################################\n");
         fwrite($myfile, "# Browser Zeichensatz\n");

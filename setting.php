@@ -196,17 +196,33 @@ print "<table><tr>";
   print "<td valign=top>";
   print "<p><b>$output143</b></p>";
   
+  #deutsch
   print "<input type=\"radio\" id=\"de\" name=\"language\" value=\"de\" ";
   if ($language == "de")  print "checked=\"checked\"";
   print ">";
   print "<label for=\"de\"> <img src=\"img/language_de.png\" height=\"16\" width=\"24\" alt=\"deutsch\"> $output144</label><br>";
   
+  #englisch
   print "<input type=\"radio\" id=\"en\" name=\"language\" value=\"en\" ";
   if ($language == "en")  print "checked=\"checked\"";
   print ">";
   print "<label for=\"en\"> <img src=\"img/language_en.png\" height=\"16\" width=\"24\" alt=\"english\"> $output145</label><br>";  
+
+  #italienisch
+  print "<input type=\"radio\" id=\"it\" name=\"language\" value=\"it\" ";
+  if ($language == "it")  print "checked=\"checked\"";
+  print ">";
+  print "<label for=\"it\"> <img src=\"img/language_it.png\" height=\"16\" width=\"24\" alt=\"italienisch\"> $output170</label><br>";  
+
+  #rumänisch
+  print "<input type=\"radio\" id=\"ro\" name=\"language\" value=\"ro\" ";
+  if ($language == "ro")  print "checked=\"checked\"";
+  print ">";
+  print "<label for=\"ro\"> <img src=\"img/language_ro.png\" height=\"16\" width=\"24\" alt=\"rumaenisch\"> $output171</label><br>";  
+
   print "</td>";
 
+  
   print "<td>&nbsp; &nbsp; &nbsp;</td>";
 
 # Browser Zeichensatz  
