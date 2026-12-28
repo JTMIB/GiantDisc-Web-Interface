@@ -695,6 +695,16 @@ Offene Punkte / Wunschliste:
 
 - Sortieren(Reihenfolge) und Löschen von Playlisten
 
+- Interessant wäre die Möglichkeit, die Datenbanken für die Suche nach Alben und Tracks
+  in setting.php ein- oder auszuschalten.
+  Das wären:
+    - www.gnudb.org
+    - www.discogs.com/de
+    - www.musik-sammler.de
+  Die Seiten www.freedb.org und www.TrackType.org gibt es ja schon einige Zeit nicht mehr.
+
+    
+
 - Beim Hochladen von Alben sind keine einfachen und doppelten Hochkomma in Titel und Artist erlaubt.
        
 - Spalte "bitrate" ueberpruefen und korrigieren
@@ -712,6 +722,9 @@ Offene Punkte / Wunschliste:
   Möglicherweise macht es Sinn, diese Funktion in gddetails.php zu integrieren.
   Die direkte Verwendung von getid3 zum browsen wird zum Absturz/Laufzeitüberschreitung,
   wegen zu vieler Dateien, führen.
+
+- Metadaten (ID-Tag) von M4A-Dateien nachträglich bearbeiten.
+  Mögliche Programme: Kid3 oder EasyTAG
 
 - Schriftfarbe ändern?
   Schriftgröße ändern?  

@@ -351,81 +351,7 @@ INSERT INTO `musictype` VALUES ('soft/slow',1),('medium',2),('groovy',3),('hard'
 /*!40000 ALTER TABLE `musictype` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `parameter`
---
 
-DROP TABLE IF EXISTS `parameter`;
-CREATE TABLE `parameter` (
-  `playerid` int(11) NOT NULL default '0',
-  `name` varchar(50) NOT NULL default '',
-  `value` varchar(255) default NULL,
-  PRIMARY KEY  (`playerid`,`name`)
-) ENGINE=MEMORY DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `parameter`
---
-
-LOCK TABLES `parameter` WRITE;
-/*!40000 ALTER TABLE `parameter` DISABLE KEYS */;
-/*!40000 ALTER TABLE `parameter` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `player`
---
-
-DROP TABLE IF EXISTS `player`;
-CREATE TABLE `player` (
-  `ipaddr` varchar(255) NOT NULL default '',
-  `uichannel` varchar(255) NOT NULL default '',
-  `resumetracknb` int(11) default NULL,
-  `resumeplaytime` int(11) default NULL,
-  `resumeshufflepar` varchar(255) default NULL,
-  `resumeshufflestat` varchar(255) default NULL,
-  `id` int(11) NOT NULL default '0',
-  PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `player`
---
-
-LOCK TABLES `player` WRITE;
-/*!40000 ALTER TABLE `player` DISABLE KEYS */;
-/*!40000 ALTER TABLE `player` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `playerstate`
---
-
-DROP TABLE IF EXISTS `playerstate`;
-CREATE TABLE `playerstate` (
-  `playerid` int(11) NOT NULL default '0',
-  `audiochannel` int(11) NOT NULL default '0',
-  `processid` int(11) default NULL,
-  `playertype` int(11) default NULL,
-  `snddevice` varchar(255) default NULL,
-  `currtracknb` int(11) default NULL,
-  `state` varchar(4) default NULL,
-  `mode` varchar(255) default NULL,
-  `shufflepar` varchar(255) default NULL,
-  `shufflestat` varchar(255) default NULL,
-  `framesplayed` int(11) default NULL,
-  `framestotal` int(11) default NULL,
-  PRIMARY KEY  (`playerid`,`audiochannel`)
-) ENGINE=MEMORY DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `playerstate`
---
-
-LOCK TABLES `playerstate` WRITE;
-/*!40000 ALTER TABLE `playerstate` DISABLE KEYS */;
-/*!40000 ALTER TABLE `playerstate` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `playlist`
@@ -453,57 +379,7 @@ CREATE TABLE `playlistitem` (
   PRIMARY KEY  (`playlist`,`tracknumber`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
---
--- Table structure for table `playlog`
---
 
-DROP TABLE IF EXISTS `playlog`;
-CREATE TABLE `playlog` (
-  `trackid` int(11) default NULL,
-  `played` date default NULL,
-  `id` int(11) NOT NULL auto_increment,
-  PRIMARY KEY  (`id`),
-  KEY `trackid` (`trackid`),
-  KEY `played` (`played`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `playlog`
---
-
-LOCK TABLES `playlog` WRITE;
-/*!40000 ALTER TABLE `playlog` DISABLE KEYS */;
-/*!40000 ALTER TABLE `playlog` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `recordingitem`
---
-
-DROP TABLE IF EXISTS `recordingitem`;
-CREATE TABLE `recordingitem` (
-  `trackid` int(11) default NULL,
-  `recdate` date default NULL,
-  `rectime` time default NULL,
-  `reclength` int(11) default NULL,
-  `enddate` date default NULL,
-  `endtime` time default NULL,
-  `repeating` varchar(10) default NULL,
-  `initcmd` varchar(255) default NULL,
-  `parameters` varchar(255) default NULL,
-  `atqjob` int(11) default NULL,
-  `id` int(11) NOT NULL default '0',
-  PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `recordingitem`
---
-
-LOCK TABLES `recordingitem` WRITE;
-/*!40000 ALTER TABLE `recordingitem` DISABLE KEYS */;
-/*!40000 ALTER TABLE `recordingitem` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `source`
@@ -524,28 +400,6 @@ LOCK TABLES `source` WRITE;
 /*!40000 ALTER TABLE `source` DISABLE KEYS */;
 INSERT INTO `source` VALUES ('cd',1),('radio',2),('vinyl',3),('tape',4),('tv',5),('video',6);
 /*!40000 ALTER TABLE `source` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `tracklistitem`
---
-
-DROP TABLE IF EXISTS `tracklistitem`;
-CREATE TABLE `tracklistitem` (
-  `playerid` int(11) NOT NULL default '0',
-  `listtype` smallint(6) NOT NULL default '0',
-  `tracknb` int(11) NOT NULL default '0',
-  `trackid` int(11) NOT NULL default '0',
-  PRIMARY KEY  (`playerid`,`listtype`,`tracknb`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `tracklistitem`
---
-
-LOCK TABLES `tracklistitem` WRITE;
-/*!40000 ALTER TABLE `tracklistitem` DISABLE KEYS */;
-/*!40000 ALTER TABLE `tracklistitem` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -613,23 +467,5 @@ CREATE TABLE `fav_temp` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 COMMIT;
 
---
--- Table structure for table `webint`
---
 
-DROP TABLE IF EXISTS `webint`;
-CREATE TABLE `webint` (
-  `name` varchar(50) NOT NULL default '',
-  `value` text NOT NULL,
-  PRIMARY KEY  (`name`)
-) ENGINE=MyISAM DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `webint`
---
-
-LOCK TABLES `webint` WRITE;
-/*!40000 ALTER TABLE `webint` DISABLE KEYS */;
-/*!40000 ALTER TABLE `webint` ENABLE KEYS */;
-UNLOCK TABLES;
 -- Dump completed on 2009-06-16 17:17:18

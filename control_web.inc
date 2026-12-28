@@ -1,6 +1,17 @@
 <?php
 
-#include "gdweb-settings.php";
+/**
+ * GiantDisc Web-Interface (Modernisierte Version)
+ * 
+ * @author Jürgen Thöns <juergen.thoens@gmx.de>
+ * @copyright 2026 Jürgen Thöns
+ * 
+ * Basiert strukturell auf dem originalen GiantDisc-Interface von Rolf Brugger.
+ * Dieses Programm ist Freie Software: Sie können es unter den Bedingungen
+ * der GNU General Public License, wie von der Free Software Foundation
+ * veröffentlicht, weitergeben und/oder modifizieren (Version 3 der Lizenz).
+ */
+ 
 include "setting.inc";
 ini_set('pcre.jit', 0);   # PCRE-JIT: unter MemoryDenyWriteExecute sonst Warnung beim 1. preg_*-Aufruf
 ###########################################################################
@@ -77,6 +88,12 @@ $freedb = "no";
 
 # open www.TrackType.org (yes or no)
 $tracktype = "no";
+
+# open www.discogs.com/de (yes or no)
+$discogs = "yes";
+
+# open www.musik-sammler.de (yes or no)
+$musiksammler = "yes";
 
 
 # write ID3tag when encoding / schreibe ID3tag wenn codiert wird
