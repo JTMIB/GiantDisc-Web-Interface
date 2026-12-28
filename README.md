@@ -47,7 +47,7 @@ This project is licensed as open-source software under the **GNU General Public 
 * **Modernization & Expansion:** I completely redeveloped the import and encoding scripts, as well as the adaptations for modern PHP and database versions.
 * **Core Structure:** The web interface's basic structure is based on the original GiantDisc interface by **Rolf Brugger**.
 * **Metadata Analysis:** The **getID3()** library by James Heinrich is used to read audio tags (integrated in its original form under the GPL).
-* 
+  
 -----------------------------------------------------------------------------------
 ## Lizenz & Credits
 
@@ -57,7 +57,7 @@ Dieses Projekt ist als Open-Source-Software unter der **GNU General Public Licen
 * **Modernisierung & Erweiterung:** Die Einlese- und Codier-Skripte sowie die Anpassungen an moderne PHP- und Datenbank-Versionen wurden komplett von mir neu entwickelt.
 * **Basisstruktur:** Das Web-Interface basiert in seiner Grundstruktur auf dem originalen GiantDisc-Interface von **Rolf Brugger**.
 * **Metadaten-Analyse:** Für das Auslesen der Audio-Tags wird die Bibliothek **getID3()** von James Heinrich verwendet (integriert im Originalzustand unter der GPL).
-* 
+  
 -----------------------------------------------------------------------------------
 Instructions
 
