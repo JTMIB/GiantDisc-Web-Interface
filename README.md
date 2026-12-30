@@ -145,7 +145,7 @@ Create file:
 `vi /etc/apache2/conf-available/phpmyadmin.conf`
 
 Insert this content:
-``# phpMyAdmin Apache configuration
+```# phpMyAdmin Apache configuration
 
 Alias /phpMyAdmin /usr/share/phpmyadmin
 
@@ -163,7 +163,7 @@ Require all denied
 </Directory>
 <Directory /usr/share/phpmyadmin/setup/lib>
 Require all denied
-</Directory>``
+</Directory>```
 
 
 -----------------------------------------------------------------------------------
@@ -202,7 +202,7 @@ Datei erstellen:
 `vi /etc/apache2/conf-available/phpmyadmin.conf`
 
 Diesen Inhalt einfügen:
-`# phpMyAdmin Apache configuration
+```# phpMyAdmin Apache configuration
 
 Alias /phpMyAdmin /usr/share/phpmyadmin
 
@@ -220,7 +220,7 @@ Require all denied
 </Directory>
 <Directory /usr/share/phpmyadmin/setup/lib>
 Require all denied
-</Directory>`
+</Directory>```
 
 
 
