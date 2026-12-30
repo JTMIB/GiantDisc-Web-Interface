@@ -696,14 +696,32 @@ Offene Punkte / Wunschliste:
 - Sortieren(Reihenfolge) und Löschen von Playlisten
 
 - Interessant wäre die Möglichkeit, die Datenbanken für die Suche nach Alben und Tracks
-  in setting.php ein- oder auszuschalten.
+  in setting.php ein- oder auszuschalten. Dann müssen diese Einstellungen nicht in der control_web.inc stattfinden.
   Das wären:
     - www.gnudb.org
     - www.discogs.com/de
     - www.musik-sammler.de
   Die Seiten www.freedb.org und www.TrackType.org gibt es ja schon einige Zeit nicht mehr.
 
-    
+- Interessant wäre eine Wahl zwischen den beiden Rippern cdda2wav und cdparanoia in setting.php.
+  Weiterhin wäre das Ein- und Ausschalten von zusätzlichen Encodern interessant:
+    - oggenc
+    - flacenc
+    - opusenc
+    - ffmpeg
+  Dieses Thema ist aber noch nicht wirklich fertig durchdacht, da es immer noch eine Wahl von lame und notlame für das Codieren von MP3 gibt.
+  
+- Interessant wäre die Möglichkeit, die DiscID per PHP-Script auszulesen.
+  Diese Idee gab es vor langer Zeit schon mal.
+  Ich hatte sie nur wegen zu viel Aufwand verworfen.
+  Bisher wird die DiscID mit Hilfe von cd-info über den Umweg auf music.pl ausgelesen.
+  Versuchsweise habe ich mit Gemini das Script cd-discid.php erstellt.
+  Die Funktion readLinuxCddbInfo lässt sich bestimmt in control_web.inc integrieren.        
+
+- An die ganzen Links sollte z.B. ein Zeitstempel oder Counter angefügt werden.
+  Dies würde dafür sorgen, dass die Webseiten nicht auf den Cache vom Browser zugreifen.
+  Bisher ist dies nur beim Einstellen der Hintergrundfarbe und Sprache störend.
+  Für erste Tests habe ich die Variable "ver" bei der Auswahl der Hintergrundfarben eingebaut.
 
 - Beim Hochladen von Alben sind keine einfachen und doppelten Hochkomma in Titel und Artist erlaubt.
        

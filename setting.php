@@ -13,6 +13,9 @@
  
 include "control_web.inc";
 include "gdwebdef.php";
+
+$timestamp = time();
+
 $current = '';
 $sel = '';
 
@@ -541,170 +544,209 @@ if ($read_CD == "yes")
   <fieldset>
   <table>
     <tr>
-    <p><b>Hintergrundfarbe</b></p>
+<?php
+    # Hintergrundfarbe
+    print "<p><b>$output173</b></p>";
+?>    
     </tr>
     <tr>
-     <td style="background-color:aliceblue"><a href="setting.php?backgroundcolor=aliceblue#farben" style="color:#000000; text-decoration:none;">aliceblue</a></td> 
-     <td style="background-color:antiquewhite"><a href="setting.php?backgroundcolor=antiquewhite#farben" style="color:#000000; text-decoration:none;">antiquewhite</a></td>
-     <td style="background-color:aqua"><a href="setting.php?backgroundcolor=aqua#farben" style="color:#000000; text-decoration:none;">aqua</a></td>
-     <td style="background-color:aquamarine"><a href="setting.php?backgroundcolor=aquamarine#farben" style="color:#000000; text-decoration:none;">aquamarine</a></td>
-     <td style="background-color:azure"><a href="setting.php?backgroundcolor=azure#farben" style="color:#000000; text-decoration:none;">azure</a></td>
-     <td style="background-color:beige"><a href="setting.php?backgroundcolor=beige#farben" style="color:#000000; text-decoration:none;">beige</a></td>
-     <td style="background-color:bisque"><a href="setting.php?backgroundcolor=bisque#farben" style="color:#000000; text-decoration:none;">bisque</a></td>
-     <td style="background-color:black"><a href="setting.php?backgroundcolor=black#farben" style="color:#FFFFFF; text-decoration:none;">black</a></td>
+<?php
+     print "<td style=\"background-color:aliceblue\"><a href=\"setting.php?backgroundcolor=aliceblue&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">aliceblue</a></td>";
+     print "<td style=\"background-color:antiquewhite\"><a href=\"setting.php?backgroundcolor=antiquewhite&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">antiquewhite</a></td>";
+     print "<td style=\"background-color:aqua\"><a href=\"setting.php?backgroundcolor=aqua&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">aqua</a></td>";
+     print "<td style=\"background-color:aquamarine\"><a href=\"setting.php?backgroundcolor=aquamarine&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">aquamarine</a></td>";
+     print "<td style=\"background-color:azure\"><a href=\"setting.php?backgroundcolor=azure&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">azure</a></td>";
+     print "<td style=\"background-color:beige\"><a href=\"setting.php?backgroundcolor=beige&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">beige</a></td>";
+     print "<td style=\"background-color:bisque\"><a href=\"setting.php?backgroundcolor=bisque&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">bisque</a></td>";
+     print "<td style=\"background-color:black\"><a href=\"setting.php?backgroundcolor=black&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">black</a></td>"; 
+?>
     </tr><tr> 
-     <td style="background-color:blanchedalmond"><a href="setting.php?backgroundcolor=blanchedalmond#farben" style="color:#000000; text-decoration:none;">blanchedalmond</a></td>
-     <td style="background-color:blue"><a href="setting.php?backgroundcolor=blue#farben" style="color:#FFFFFF; text-decoration:none;">blue</a></td>
-     <td style="background-color:blueviolet"><a href="setting.php?backgroundcolor=blueviolet#farben" style="color:#FFFFFF; text-decoration:none;">blueviolet</a></td>
-     <td style="background-color:brown"><a href="setting.php?backgroundcolor=brown#farben" style="color:#FFFFFF; text-decoration:none;">brown</a></td>
-     <td style="background-color:burlywood"><a href="setting.php?backgroundcolor=burlywood#farben" style="color:#FFFFFF; text-decoration:none;">burlywood</a></td>
-     <td style="background-color:cadetblue"><a href="setting.php?backgroundcolor=cadetblue#farben" style="color:#FFFFFF; text-decoration:none;">cadetblue</a></td>
-     <td style="background-color:chartreuse"><a href="setting.php?backgroundcolor=chartreuse#farben" style="color:#000000; text-decoration:none;">chartreuse</a></td>
-     <td style="background-color:chocolate"><a href="setting.php?backgroundcolor=chocolate#farben" style="color:#FFFFFF; text-decoration:none;">chocolate</a></td>
+<?php
+     print "<td style=\"background-color:blanchedalmond\"><a href=\"setting.php?backgroundcolor=blanchedalmond&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">blanchedalmond</a></td>";
+     print "<td style=\"background-color:blue\"><a href=\"setting.php?backgroundcolor=blue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">blue</a></td>";
+     print "<td style=\"background-color:blueviolet\"><a href=\"setting.php?backgroundcolor=blueviolet&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">blueviolet</a></td>";
+     print "<td style=\"background-color:brown\"><a href=\"setting.php?backgroundcolor=brown&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">brown</a></td>";
+     print "<td style=\"background-color:burlywood\"><a href=\"setting.php?backgroundcolor=burlywood&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">burlywood</a></td>";
+     print "<td style=\"background-color:cadetblue\"><a href=\"setting.php?backgroundcolor=cadetblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">cadetblue</a></td>";
+     print "<td style=\"background-color:chartreuse\"><a href=\"setting.php?backgroundcolor=chartreuse&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">chartreuse</a></td>";
+     print "<td style=\"background-color:chocolate\"><a href=\"setting.php?backgroundcolor=chocolate&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">chocolate</a></td>"; 
+?>
     </tr><tr>
-     <td style="background-color:coral"><a href="setting.php?backgroundcolor=coral#farben" style="color:#FFFFFF; text-decoration:none;">coral</a></td>
-     <td style="background-color:cornflowerblue"><a href="setting.php?backgroundcolor=cornflowerblue#farben" style="color:#FFFFFF; text-decoration:none;">cornflowerblue</a></td>
-     <td style="background-color:cornsilk"><a href="setting.php?backgroundcolor=cornsilk#farben" style="color:#000000; text-decoration:none;">cornsilk</a></td>
-     <td style="background-color:crimson"><a href="setting.php?backgroundcolor=crimson#farben" style="color:#FFFFFF; text-decoration:none;">crimson</a></td>
-     <td style="background-color:cyan"><a href="setting.php?backgroundcolor=cyan#farben" style="color:#000000; text-decoration:none;">cyan</a></td>     
-     <td style="background-color:darkblue"><a href="setting.php?backgroundcolor=darkblue#farben" style="color:#FFFFFF; text-decoration:none;">darkblue</a></td>
-     <td style="background-color:darkcyan"><a href="setting.php?backgroundcolor=darkcyan#farben" style="color:#FFFFFF; text-decoration:none;">darkcyan</a></td>
-     <td style="background-color:darkgoldenrod"><a href="setting.php?backgroundcolor=darkgoldenrod#farben" style="color:#FFFFFF; text-decoration:none;">darkgoldenrod</a></td>
+<?php
+     print "<td style=\"background-color:coral\"><a href=\"setting.php?backgroundcolor=coral&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">coral</a></td>";
+     print "<td style=\"background-color:cornflowerblue\"><a href=\"setting.php?backgroundcolor=cornflowerblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">cornflowerblue</a></td>";
+     print "<td style=\"background-color:cornsilk\"><a href=\"setting.php?backgroundcolor=cornsilk&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">cornsilk</a></td>";
+     print "<td style=\"background-color:crimson\"><a href=\"setting.php?backgroundcolor=crimson&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">crimson</a></td>";
+     print "<td style=\"background-color:cyan\"><a href=\"setting.php?backgroundcolor=cyan&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">cyan</a></td>";
+     print "<td style=\"background-color:darkblue\"><a href=\"setting.php?backgroundcolor=darkblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkblue</a></td>";
+     print "<td style=\"background-color:darkcyan\"><a href=\"setting.php?backgroundcolor=darkcyan&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkcyan</a></td>";
+     print "<td style=\"background-color:darkgoldenrod\"><a href=\"setting.php?backgroundcolor=darkgoldenrod&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkgoldenrod</a></td>";
+?>
     </tr><tr>
-     <td style="background-color:darkgray"><a href="setting.php?backgroundcolor=darkgray#farben" style="color:#FFFFFF; text-decoration:none;">darkgray</a></td>
-     <td style="background-color:darkgreen"><a href="setting.php?backgroundcolor=darkgreen#farben" style="color:#FFFFFF; text-decoration:none;">darkgreen</a></td>
-     <td style="background-color:darkred"><a href="setting.php?backgroundcolor=darkred#farben" style="color:#FFFFFF; text-decoration:none;">darkred</a></td>
-     <td style="background-color:green"><a href="setting.php?backgroundcolor=green#farben" style="color:#FFFFFF; text-decoration:none;">green</a></td>
-     <td style="background-color:darkkhaki"><a href="setting.php?backgroundcolor=darkkhaki#farben" style="color:#FFFFFF; text-decoration:none;">darkkhaki</a></td>
-     <td style="background-color:darkmagenta"><a href="setting.php?backgroundcolor=darkmagenta#farben" style="color:#FFFFFF; text-decoration:none;">darkmagenta</a></td>
-     <td style="background-color:darkolivegreen"><a href="setting.php?backgroundcolor=darkolivegreen#farben" style="color:#FFFFFF; text-decoration:none;">darkolivegreen</a></td>
-     <td style="background-color:darkorange"><a href="setting.php?backgroundcolor=darkorange#farben" style="color:#FFFFFF; text-decoration:none;">darkorange</a></td>
+<?php
+     print "<td style=\"background-color:darkgray\"><a href=\"setting.php?backgroundcolor=darkgray&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkgray</a></td>";
+     print "<td style=\"background-color:darkgreen\"><a href=\"setting.php?backgroundcolor=darkgreen&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkgreen</a></td>";
+     print "<td style=\"background-color:darkred\"><a href=\"setting.php?backgroundcolor=darkred&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkred</a></td>";
+     print "<td style=\"background-color:green\"><a href=\"setting.php?backgroundcolor=green&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">green</a></td>";
+     print "<td style=\"background-color:darkkhaki\"><a href=\"setting.php?backgroundcolor=darkkhaki&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkkhaki</a></td>";
+     print "<td style=\"background-color:darkmagenta\"><a href=\"setting.php?backgroundcolor=darkmagenta&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkmagenta</a></td>";
+     print "<td style=\"background-color:darkolivegreen\"><a href=\"setting.php?backgroundcolor=darkolivegreen&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkolivegreen</a></td>";
+     print "<td style=\"background-color:darkorange\"><a href=\"setting.php?backgroundcolor=darkorange&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkorange</a></td>";
+?>
     </tr><tr> 
-     <td style="background-color:darkorchid"><a href="setting.php?backgroundcolor=Darkorchid#farben" style="color:#FFFFFF; text-decoration:none;">darkorchid</a></td>
-     <td style="background-color:darksalmon"><a href="setting.php?backgroundcolor=darksalmon#farben" style="color:#FFFFFF; text-decoration:none;">darksalmon</a></td>
-     <td style="background-color:darkseagreen"><a href="setting.php?backgroundcolor=darkseagreen#farben" style="color:#000000; text-decoration:none;">darkseagreen</a></td>
-     <td style="background-color:deepSkyBlue"><a href="setting.php?backgroundcolor=deepSkyBlue#farben" style="color:#000000; text-decoration:none;">deepSkyBlue</a></td>
-     <td style="background-color:darkslateblue"><a href="setting.php?backgroundcolor=darkslateblue#farben" style="color:#FFFFFF; text-decoration:none;">darkslateblue</a></td>
-     <td style="background-color:darkslategray"><a href="setting.php?backgroundcolor=darkslategray#farben" style="color:#FFFFFF; text-decoration:none;">darkslategray</a></td>
-     <td style="background-color:darkturquoise"><a href="setting.php?backgroundcolor=darkturquoise#farben" style="color:#000000; text-decoration:none;">darkturquoise</a></td>
-     <td style="background-color:darkviolet"><a href="setting.php?backgroundcolor=darkviolet#farben" style="color:#FFFFFF; text-decoration:none;">darkviolet</a></td>
+<?php
+     print "<td style=\"background-color:darkorchid\"><a href=\"setting.php?backgroundcolor=Darkorchid&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkorchid</a></td>";
+     print "<td style=\"background-color:darksalmon\"><a href=\"setting.php?backgroundcolor=darksalmon&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darksalmon</a></td>";
+     print "<td style=\"background-color:darkseagreen\"><a href=\"setting.php?backgroundcolor=darkseagreen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">darkseagreen</a></td>";
+     print "<td style=\"background-color:deepSkyBlue\"><a href=\"setting.php?backgroundcolor=deepSkyBlue&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">deepSkyBlue</a></td>";
+     print "<td style=\"background-color:darkslateblue\"><a href=\"setting.php?backgroundcolor=darkslateblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkslateblue</a></td>";
+     print "<td style=\"background-color:darkslategray\"><a href=\"setting.php?backgroundcolor=darkslategray&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkslategray</a></td>";
+     print "<td style=\"background-color:darkturquoise\"><a href=\"setting.php?backgroundcolor=darkturquoise&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">darkturquoise</a></td>";
+     print "<td style=\"background-color:darkviolet\"><a href=\"setting.php?backgroundcolor=darkviolet&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">darkviolet</a></td>";
+?>
     </tr><tr> 
-     <td style="background-color:deeppink"><a href="setting.php?backgroundcolor=deeppink#farben" style="color:#FFFFFF; text-decoration:none;">deeppink</a></td>
-     <td style="background-color:deepskyblue"><a href="setting.php?backgroundcolor=deepskyblue#farben" style="color:#FFFFFF; text-decoration:none;">deepskyblue</a></td>
-     <td style="background-color:dimgray"><a href="setting.php?backgroundcolor=dimgray#farben" style="color:#FFFFFF; text-decoration:none;">dimgray</a></td>
-     <td style="background-color:dodgerblue"><a href="setting.php?backgroundcolor=dodgerblue#farben" style="color:#FFFFFF; text-decoration:none;">dodgerblue</a></td>
-     <td style="background-color:firebrick"><a href="setting.php?backgroundcolor=firebrick#farben" style="color:#FFFFFF; text-decoration:none;">firebrick</a></td>
-     <td style="background-color:floralwhite"><a href="setting.php?backgroundcolor=floralwhite#farben" style="color:#000000; text-decoration:none;">floralwhite</a></td>
-     <td style="background-color:forestgreen"><a href="setting.php?backgroundcolor=forestgreen#farben" style="color:#FFFFFF; text-decoration:none;">forestgreen</a></td>
-     <td style="background-color:fuchsia"><a href="setting.php?backgroundcolor=fuchsia#farben" style="color:#000000; text-decoration:none;">fuchsia</a></td>
+<?php
+     print "<td style=\"background-color:deeppink\"><a href=\"setting.php?backgroundcolor=deeppink&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">deeppink</a></td>";
+     print "<td style=\"background-color:deepskyblue\"><a href=\"setting.php?backgroundcolor=deepskyblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">deepskyblue</a></td>";
+     print "<td style=\"background-color:dimgray\"><a href=\"setting.php?backgroundcolor=dimgray&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">dimgray</a></td>";
+     print "<td style=\"background-color:dodgerblue\"><a href=\"setting.php?backgroundcolor=dodgerblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">dodgerblue</a></td>";
+     print "<td style=\"background-color:firebrick\"><a href=\"setting.php?backgroundcolor=firebrick&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">firebrick</a></td>";
+     print "<td style=\"background-color:floralwhite\"><a href=\"setting.php?backgroundcolor=floralwhite&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">floralwhite</a></td>";
+     print "<td style=\"background-color:forestgreen\"><a href=\"setting.php?backgroundcolor=forestgreen&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">forestgreen</a></td>";
+     print "<td style=\"background-color:fuchsia\"><a href=\"setting.php?backgroundcolor=fuchsia&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">fuchsia</a></td>";
+?>
     </tr><tr> 
-     <td style="background-color:gainsboro"><a href="setting.php?backgroundcolor=gainsboro#farben" style="color:#000000; text-decoration:none;">gainsboro</a></td>
-     <td style="background-color:ghostwhite"><a href="setting.php?backgroundcolor=ghostwhite#farben" style="color:#000000; text-decoration:none;">ghostwhite</a></td>
-     <td style="background-color:gold"><a href="setting.php?backgroundcolor=gold#farben" style="color:#000000; text-decoration:none;">gold</a></td>
-     <td style="background-color:goldenrod"><a href="setting.php?backgroundcolor=goldenrod#farben" style="color:#FFFFFF; text-decoration:none;">goldenrod</a></td>
-     <td style="background-color:gray"><a href="setting.php?backgroundcolor=gray#farben" style="color:#FFFFFF; text-decoration:none;">gray</a></td>
-     <td style="background-color:green"><a href="setting.php?backgroundcolor=green#farben" style="color:#FFFFFF; text-decoration:none;">green</a></td>
-     <td style="background-color:greenyellow"><a href="setting.php?backgroundcolor=greenyellow#farben" style="color:#000000; text-decoration:none;">greenyellow</a></td>
-     <td style="background-color:grey"><a href="setting.php?backgroundcolor=grey#farben" style="color:#FFFFFF; text-decoration:none;">grey</a></td>
+<?php
+     print "<td style=\"background-color:gainsboro\"><a href=\"setting.php?backgroundcolor=gainsboro&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">gainsboro</a></td>";
+     print "<td style=\"background-color:ghostwhite\"><a href=\"setting.php?backgroundcolor=ghostwhite&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">ghostwhite</a></td>";
+     print "<td style=\"background-color:gold\"><a href=\"setting.php?backgroundcolor=gold&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">gold</a></td>";
+     print "<td style=\"background-color:goldenrod\"><a href=\"setting.php?backgroundcolor=goldenrod&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">goldenrod</a></td>";
+     print "<td style=\"background-color:gray\"><a href=\"setting.php?backgroundcolor=gray&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">gray</a></td>";
+     print "<td style=\"background-color:green\"><a href=\"setting.php?backgroundcolor=green&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">green</a></td>";
+     print "<td style=\"background-color:greenyellow\"><a href=\"setting.php?backgroundcolor=greenyellow&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">greenyellow</a></td>";
+     print "<td style=\"background-color:grey\"><a href=\"setting.php?backgroundcolor=grey&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">grey</a></td>";
+?>
     </tr><tr>
-     <td style="background-color:honeydew"><a href="setting.php?backgroundcolor=honeydew#farben" style="color:#000000; text-decoration:none;">honeydew</a></td>
-     <td style="background-color:hotpink"><a href="setting.php?backgroundcolor=hotpink#farben" style="color:#FFFFFF; text-decoration:none;">hotpink</a></td>
-     <td style="background-color:indianred"><a href="setting.php?backgroundcolor=indianred#farben" style="color:#FFFFFF; text-decoration:none;">indianred</a></td>
-     <td style="background-color:indigo"><a href="setting.php?backgroundcolor=indigo#farben" style="color:#FFFFFF; text-decoration:none;">indigo</a></td>
-     <td style="background-color:ivory"><a href="setting.php?backgroundcolor=ivory#farben" style="color:#000000; text-decoration:none;">ivory</a></td>
-     <td style="background-color:khaki"><a href="setting.php?backgroundcolor=khaki#farben" style="color:#000000; text-decoration:none;">khaki</a></td>
-     <td style="background-color:lavender"><a href="setting.php?backgroundcolor=lavender#farben" style="color:#000000; text-decoration:none;">lavender</a></td>
-     <td style="background-color:lavenderblush"><a href="setting.php?backgroundcolor=lavenderblush#farben" style="color:#000000; text-decoration:none;">lavenderblush</a></td>
+<?php
+     print "<td style=\"background-color:honeydew\"><a href=\"setting.php?backgroundcolor=honeydew&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">honeydew</a></td>";
+     print "<td style=\"background-color:hotpink\"><a href=\"setting.php?backgroundcolor=hotpink&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">hotpink</a></td>";
+     print "<td style=\"background-color:indianred\"><a href=\"setting.php?backgroundcolor=indianred&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">indianred</a></td>";
+     print "<td style=\"background-color:indigo\"><a href=\"setting.php?backgroundcolor=indigo&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">indigo</a></td>";
+     print "<td style=\"background-color:ivory\"><a href=\"setting.php?backgroundcolor=ivory&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">ivory</a></td>";
+     print "<td style=\"background-color:khaki\"><a href=\"setting.php?backgroundcolor=khaki&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">khaki</a></td>";
+     print "<td style=\"background-color:lavender\"><a href=\"setting.php?backgroundcolor=lavender&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lavender</a></td>";
+     print "<td style=\"background-color:lavenderblush\"><a href=\"setting.php?backgroundcolor=lavenderblush&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lavenderblush</a></td>";     
+?>
     </tr><tr> 
-     <td style="background-color:lawngreen"><a href="setting.php?backgroundcolor=lawngreen#farben" style="color:#000000; text-decoration:none;">lawngreen</a></td>
-     <td style="background-color:lemonchiffon"><a href="setting.php?backgroundcolor=lemonchiffon#farben" style="color:#000000; text-decoration:none;">lemonchiffon</a></td>
-     <td style="background-color:lightblue"><a href="setting.php?backgroundcolor=lightblue#farben" style="color:#000000; text-decoration:none;">lightblue</a></td>
-     <td style="background-color:lightcoral"><a href="setting.php?backgroundcolor=lightcoral#farben" style="color:#FFFFFF; text-decoration:none;">lightcoral</a></td>
-     <td style="background-color:lightcyan"><a href="setting.php?backgroundcolor=lightcyan#farben" style="color:#000000; text-decoration:none;">lightcyan</a></td>
-     <td style="background-color:lightgoldenrodyellow"><a href="setting.php?backgroundcolor=lightgoldenrodyellow#farben" style="color:#000000; text-decoration:none;">lightgoldenrodyellow</a></td>
-     <td style="background-color:lightgray"><a href="setting.php?backgroundcolor=lightgray#farben" style="color:#000000; text-decoration:none;">lightgray</a></td>
-     <td style="background-color:lightgreen"><a href="setting.php?backgroundcolor=lightgreen#farben" style="color:#000000; text-decoration:none;">lightgreen</a></td>
+<?php
+     print "<td style=\"background-color:lawngreen\"><a href=\"setting.php?backgroundcolor=lawngreen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lawngreen</a></td>";
+     print "<td style=\"background-color:lemonchiffon\"><a href=\"setting.php?backgroundcolor=lemonchiffon&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lemonchiffon</a></td>";
+     print "<td style=\"background-color:lightblue\"><a href=\"setting.php?backgroundcolor=lightblue&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightblue</a></td>";
+     print "<td style=\"background-color:lightcoral\"><a href=\"setting.php?backgroundcolor=lightcoral&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">lightcoral</a></td>";
+     print "<td style=\"background-color:lightcyan\"><a href=\"setting.php?backgroundcolor=lightcyan&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightcyan</a></td>";
+     print "<td style=\"background-color:lightgoldenrodyellow\"><a href=\"setting.php?backgroundcolor=lightgoldenrodyellow&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightgoldenrodyellow</a></td>";
+     print "<td style=\"background-color:lightgray\"><a href=\"setting.php?backgroundcolor=lightgray&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightgray</a></td>";
+     print "<td style=\"background-color:lightgreen\"><a href=\"setting.php?backgroundcolor=lightgreen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightgreen</a></td>";
+?>
     </tr><tr> 
-     <td style="background-color:lightpink"><a href="setting.php?backgroundcolor=lightpink#farben" style="color:#000000; text-decoration:none;">lightpink</a></td>
-     <td style="background-color:lightsalmon"><a href="setting.php?backgroundcolor=lightsalmon#farben" style="color:#FFFFFF; text-decoration:none;">lightsalmon</a></td>
-     <td style="background-color:lightseagreen"><a href="setting.php?backgroundcolor=lightseagreen#farben" style="color:#FFFFFF; text-decoration:none;">lightseagreen</a></td>
-     <td style="background-color:lightskyblue"><a href="setting.php?backgroundcolor=lightskyblue#farben" style="color:#000000; text-decoration:none;">lightskyblue</a></td>
-     <td style="background-color:lightslategray"><a href="setting.php?backgroundcolor=lightslategray#farben" style="color:#000000; text-decoration:none;">lightslategray</a></td>
-     <td style="background-color:lightsteelblue"><a href="setting.php?backgroundcolor=lightsteelblue#farben" style="color:#000000; text-decoration:none;">lightsteelblue</a></td>
-     <td style="background-color:lightyellow"><a href="setting.php?backgroundcolor=lightyellow#farben" style="color:#000000; text-decoration:none;">lightyellow</a></td>
-     <td style="background-color:lime"><a href="setting.php?backgroundcolor=lime#farben" style="color:#000000; text-decoration:none;">lime</a></td>
+<?php
+     print "<td style=\"background-color:lightpink\"><a href=\"setting.php?backgroundcolor=lightpink&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightpink</a></td>";
+     print "<td style=\"background-color:lightsalmon\"><a href=\"setting.php?backgroundcolor=lightsalmon&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">lightsalmon</a></td>";
+     print "<td style=\"background-color:lightseagreen\"><a href=\"setting.php?backgroundcolor=lightseagreen&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">lightseagreen</a></td>";
+     print "<td style=\"background-color:lightskyblue\"><a href=\"setting.php?backgroundcolor=lightskyblue&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightskyblue</a></td>";
+     print "<td style=\"background-color:lightslategray\"><a href=\"setting.php?backgroundcolor=lightslategray&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightslategray</a></td>";
+     print "<td style=\"background-color:lightsteelblue\"><a href=\"setting.php?backgroundcolor=lightsteelblue&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightsteelblue</a></td>";
+     print "<td style=\"background-color:lightyellow\"><a href=\"setting.php?backgroundcolor=lightyellow&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lightyellow</a></td>";
+     print "<td style=\"background-color:lime\"><a href=\"setting.php?backgroundcolor=lime&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">lime</a></td>";
+?>
     </tr><tr>
-     <td style="background-color:limegreen"><a href="setting.php?backgroundcolor=limegreen#farben" style="color:#FFFFFF; text-decoration:none;">limegreen</a></td>
-     <td style="background-color:linen"><a href="setting.php?backgroundcolor=linen#farben" style="color:#000000; text-decoration:none;">linen</a></td>
-     <td style="background-color:magenta"><a href="setting.php?backgroundcolor=magenta#farben" style="color:#FFFFFF; text-decoration:none;">magenta</a></td>
-     <td style="background-color:maroon"><a href="setting.php?backgroundcolor=maroon#farben" style="color:#FFFFFF; text-decoration:none;">maroon</a></td>
-     <td style="background-color:mediumaquamarine"><a href="setting.php?backgroundcolor=mediumaquamarine#farben" style="color:#000000; text-decoration:none;">mediumaquamarine</a></td>
-     <td style="background-color:mediumblue"><a href="setting.php?backgroundcolor=mediumblue#farben" style="color:#FFFFFF; text-decoration:none;">mediumblue</a></td>
-     <td style="background-color:mediumorchid"><a href="setting.php?backgroundcolor=mediumorchid#farben" style="color:#FFFFFF; text-decoration:none;">mediumorchid</a></td>
-     <td style="background-color:mediumpurple"><a href="setting.php?backgroundcolor=mediumpurple#farben" style="color:#FFFFFF; text-decoration:none;">mediumpurple</a></td>
+<?php
+     print "<td style=\"background-color:limegreen\"><a href=\"setting.php?backgroundcolor=limegreen&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">limegreen</a></td>";
+     print "<td style=\"background-color:linen\"><a href=\"setting.php?backgroundcolor=linen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">linen</a></td>";
+     print "<td style=\"background-color:magenta\"><a href=\"setting.php?backgroundcolor=magenta&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">magenta</a></td>";
+     print "<td style=\"background-color:maroon\"><a href=\"setting.php?backgroundcolor=maroon&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">maroon</a></td>";
+     print "<td style=\"background-color:mediumaquamarine\"><a href=\"setting.php?backgroundcolor=mediumaquamarine&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">mediumaquamarine</a></td>";
+     print "<td style=\"background-color:mediumblue\"><a href=\"setting.php?backgroundcolor=mediumblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">mediumblue</a></td>";
+     print "<td style=\"background-color:mediumorchid\"><a href=\"setting.php?backgroundcolor=mediumorchid&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">mediumorchid</a></td>";
+     print "<td style=\"background-color:mediumpurple\"><a href=\"setting.php?backgroundcolor=mediumpurple&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">mediumpurple</a></td>";
+?>                                              
     </tr><tr> 
-     <td style="background-color:mediumseagreen"><a href="setting.php?backgroundcolor=mediumseagreen#farben" style="color:#FFFFFF; text-decoration:none;">mediumseagreen</a></td>
-     <td style="background-color:mediumslateblue"><a href="setting.php?backgroundcolor=mediumslateblue#farben" style="color:#FFFFFF; text-decoration:none;">mediumslateblue</a></td>
-     <td style="background-color:mediumspringgreen"><a href="setting.php?backgroundcolor=mediumspringgreen#farben" style="color:#000000; text-decoration:none;">mediumspringgreen</a></td>
-     <td style="background-color:mediumturquoise"><a href="setting.php?backgroundcolor=mediumturquoise#farben" style="color:#000000; text-decoration:none;">mediumturquoise</a></td>
-     <td style="background-color:mediumvioletred"><a href="setting.php?backgroundcolor=mediumvioletred#farben" style="color:#FFFFFF; text-decoration:none;">mediumvioletred</a></td>
-     <td style="background-color:midnightblue"><a href="setting.php?backgroundcolor=midnightblue#farben" style="color:#FFFFFF; text-decoration:none;">midnightblue</a></td>
-     <td style="background-color:mintcream"><a href="setting.php?backgroundcolor=mintcream#farben" style="color:#000000; text-decoration:none;">mintcream</a></td>
-     <td style="background-color:mistyrose"><a href="setting.php?backgroundcolor=mistyrose#farben" style="color:#000000; text-decoration:none;">mistyrose</a></td>
+<?php
+     print "<td style=\"background-color:mediumseagreen\"><a href=\"setting.php?backgroundcolor=mediumseagreen&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">mediumseagreen</a></td>";
+     print "<td style=\"background-color:mediumslateblue\"><a href=\"setting.php?backgroundcolor=mediumslateblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">mediumslateblue</a></td>";
+     print "<td style=\"background-color:mediumspringgreen\"><a href=\"setting.php?backgroundcolor=mediumspringgreen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">mediumspringgreen</a></td>";
+     print "<td style=\"background-color:mediumturquoise\"><a href=\"setting.php?backgroundcolor=mediumturquoise&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">mediumturquoise</a></td>";
+     print "<td style=\"background-color:mediumvioletred\"><a href=\"setting.php?backgroundcolor=mediumvioletred&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">mediumvioletred</a></td>";
+     print "<td style=\"background-color:midnightblue\"><a href=\"setting.php?backgroundcolor=midnightblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">midnightblue</a></td>";
+     print "<td style=\"background-color:mintcream\"><a href=\"setting.php?backgroundcolor=mintcream&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">mintcream</a></td>";
+     print "<td style=\"background-color:mistyrose\"><a href=\"setting.php?backgroundcolor=mistyrose&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">mistyrose</a></td>";
+?>
     </tr><tr>
-     <td style="background-color:moccasin"><a href="setting.php?backgroundcolor=moccasin#farben" style="color:#000000; text-decoration:none;">moccasin</a></td>
-     <td style="background-color:navajowhite"><a href="setting.php?backgroundcolor=navajowhite#farben" style="color:#000000; text-decoration:none;">navajowhite</a></td>
-     <td style="background-color:navy"><a href="setting.php?backgroundcolor=navy#farben" style="color:#FFFFFF; text-decoration:none;">navy</a></td>
-     <td style="background-color:oldlace"><a href="setting.php?backgroundcolor=oldlace#farben" style="color:#000000; text-decoration:none;">oldlace</a></td>
-     <td style="background-color:olive"><a href="setting.php?backgroundcolor=olive#farben" style="color:#FFFFFF; text-decoration:none;">olive</a></td>
-     <td style="background-color:olivedrab"><a href="setting.php?backgroundcolor=olivedrab#farben" style="color:#FFFFFF; text-decoration:none;">olivedrab</a></td>
-     <td style="background-color:orange"><a href="setting.php?backgroundcolor=orange#farben" style="color:#000000; text-decoration:none;">orange</a></td>
-     <td style="background-color:orangered"><a href="setting.php?backgroundcolor=orangered#farben" style="color:#FFFFFF; text-decoration:none;">orangered</a></td>
+<?php
+     print "<td style=\"background-color:moccasin\"><a href=\"setting.php?backgroundcolor=moccasin&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">moccasin</a></td>";
+     print "<td style=\"background-color:navajowhite\"><a href=\"setting.php?backgroundcolor=navajowhite&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">navajowhite</a></td>";
+     print "<td style=\"background-color:navy\"><a href=\"setting.php?backgroundcolor=navy&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">navy</a></td>";
+     print "<td style=\"background-color:oldlace\"><a href=\"setting.php?backgroundcolor=oldlace&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">oldlace</a></td>";
+     print "<td style=\"background-color:olive\"><a href=\"setting.php?backgroundcolor=olive&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">olive</a></td>";
+     print "<td style=\"background-color:olivedrab\"><a href=\"setting.php?backgroundcolor=olivedrab&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">olivedrab</a></td>";
+     print "<td style=\"background-color:orange\"><a href=\"setting.php?backgroundcolor=orange&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">orange</a></td>";
+     print "<td style=\"background-color:orangered\"><a href=\"setting.php?backgroundcolor=orangered&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">orangered</a></td>";
+?>
     </tr><tr> 
-     <td style="background-color:orchid"><a href="setting.php?backgroundcolor=orchid#farben" style="color:#FFFFFF; text-decoration:none;">orchid</a></td>
-     <td style="background-color:palegoldenrod"><a href="setting.php?backgroundcolor=palegoldenrod#farben" style="color:#000000; text-decoration:none;">palegoldenrod</a></td>
-     <td style="background-color:palegreen"><a href="setting.php?backgroundcolor=palegreen#farben" style="color:#000000; text-decoration:none;">palegreen</a></td>
-     <td style="background-color:paleturquoise"><a href="setting.php?backgroundcolor=paleturquoise#farben" style="color:#000000; text-decoration:none;">paleturquoise</a></td>
-     <td style="background-color:palevioletred"><a href="setting.php?backgroundcolor=palevioletred#farben" style="color:#000000; text-decoration:none;">palevioletred</a></td>
-     <td style="background-color:papayawhip"><a href="setting.php?backgroundcolor=papayawhip#farben" style="color:#000000; text-decoration:none;">papayawhip</a></td>
-     <td style="background-color:peachpuff"><a href="setting.php?backgroundcolor=peachpuff#farben" style="color:#000000; text-decoration:none;">peachpuff</a></td>
-     <td style="background-color:peru"><a href="setting.php?backgroundcolor=peru#farben" style="color:#FFFFFF; text-decoration:none;">peru</a></td>
+<?php
+     print "<td style=\"background-color:orchid\"><a href=\"setting.php?backgroundcolor=orchid&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">orchid</a></td>";
+     print "<td style=\"background-color:palegoldenrod\"><a href=\"setting.php?backgroundcolor=palegoldenrod&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">palegoldenrod</a></td>";
+     print "<td style=\"background-color:palegreen\"><a href=\"setting.php?backgroundcolor=palegreen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">palegreen</a></td>";
+     print "<td style=\"background-color:paleturquoise\"><a href=\"setting.php?backgroundcolor=paleturquoise&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">paleturquoise</a></td>";
+     print "<td style=\"background-color:palevioletred\"><a href=\"setting.php?backgroundcolor=palevioletred&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">palevioletred</a></td>";
+     print "<td style=\"background-color:papayawhip\"><a href=\"setting.php?backgroundcolor=papayawhip&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">papayawhip</a></td>";
+     print "<td style=\"background-color:peachpuff\"><a href=\"setting.php?backgroundcolor=peachpuff&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">peachpuff</a></td>";
+     print "<td style=\"background-color:peru\"><a href=\"setting.php?backgroundcolor=peru&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">peru</a></td>"; 
+?>
     </tr><tr> 
-     <td style="background-color:pink"><a href="setting.php?backgroundcolor=pink#farben" style="color:#000000; text-decoration:none;">pink</a></td>
-     <td style="background-color:plum"><a href="setting.php?backgroundcolor=plum#farben" style="color:#FFFFFF; text-decoration:none;">plum</a></td>
-     <td style="background-color:powderblue"><a href="setting.php?backgroundcolor=powderblue#farben" style="color:#000000; text-decoration:none;">powderblue</a></td>
-     <td style="background-color:purple"><a href="setting.php?backgroundcolor=purple#farben" style="color:#FFFFFF; text-decoration:none;">purple</a></td>
-     <td style="background-color:rebeccapurple"><a href="setting.php?backgroundcolor=rebeccapurple#farben" style="color:#FFFFFF; text-decoration:none;">rebeccapurple</a></td>
-     <td style="background-color:red"><a href="setting.php?backgroundcolor=red#farben" style="color:#FFFFFF; text-decoration:none;">red</a></td>
-     <td style="background-color:rosybrown"><a href="setting.php?backgroundcolor=rosybrown#farben" style="color:#FFFFFF; text-decoration:none;">rosybrown</a></td>
-     <td style="background-color:royalblue"><a href="setting.php?backgroundcolor=royalblue#farben" style="color:#FFFFFF; text-decoration:none;">royalblue</a></td>
+<?php
+     print "<td style=\"background-color:pink\"><a href=\"setting.php?backgroundcolor=pink&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">pink</a></td>";
+     print "<td style=\"background-color:plum\"><a href=\"setting.php?backgroundcolor=plum&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">plum</a></td>";
+     print "<td style=\"background-color:powderblue\"><a href=\"setting.php?backgroundcolor=powderblue&ver=$timestamp#farben\" style=\color:#000000; text-decoration:none;\">powderblue</a></td>";
+     print "<td style=\"background-color:purple\"><a href=\"setting.php?backgroundcolor=purple&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">purple</a></td>";
+     print "<td style=\"background-color:rebeccapurple\"><a href=\"setting.php?backgroundcolor=rebeccapurple&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">rebeccapurple</a></td>";
+     print "<td style=\"background-color:red\"><a href=\"setting.php?backgroundcolor=red&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">red</a></td>";
+     print "<td style=\"background-color:rosybrown\"><a href=\"setting.php?backgroundcolor=rosybrown&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">rosybrown</a></td>";
+     print "<td style=\"background-color:royalblue\"><a href=\"setting.php?backgroundcolor=royalblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">royalblue</a></td>";
+?>
     </tr><tr> 
-     <td style="background-color:saddlebrown"><a href="setting.php?backgroundcolor=saddlebrown#farben" style="color:#FFFFFF; text-decoration:none;">saddlebrown</a></td>
-     <td style="background-color:salmon"><a href="setting.php?backgroundcolor=salmon#farben" style="color:#FFFFFF; text-decoration:none;">salmon</a></td>
-     <td style="background-color:sandybrown"><a href="setting.php?backgroundcolor=sandybrown#farben" style="color:#000000; text-decoration:none;">sandybrown</a></td>
-     <td style="background-color:seagreen"><a href="setting.php?backgroundcolor=seagreen#farben" style="color:#FFFFFF; text-decoration:none;">seagreen</a></td>
-     <td style="background-color:seashell"><a href="setting.php?backgroundcolor=seashell#farben" style="color:#000000; text-decoration:none;">seashell</a></td>
-     <td style="background-color:sienna"><a href="setting.php?backgroundcolor=sienna#farben" style="color:#FFFFFF; text-decoration:none;">sienna</a></td>
-     <td style="background-color:silver"><a href="setting.php?backgroundcolor=silver#farben" style="color:#000000; text-decoration:none;">silver</a></td>
-     <td style="background-color:skyblue"><a href="setting.php?backgroundcolor=skyblue#farben" style="color:#000000; text-decoration:none;">skyblue</a></td>
+<?php
+     print "<td style=\"background-color:saddlebrown\"><a href=\"setting.php?backgroundcolor=saddlebrown&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">saddlebrown</a></td>";
+     print "<td style=\"background-color:salmon\"><a href=\"setting.php?backgroundcolor=salmon&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">salmon</a></td>";
+     print "<td style=\"background-color:sandybrown\"><a href=\"setting.php?backgroundcolor=sandybrown&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">sandybrown</a></td>";
+     print "<td style=\"background-color:seagreen\"><a href=\"setting.php?backgroundcolor=seagreen&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">seagreen</a></td>";
+     print "<td style=\"background-color:seashell\"><a href=\"setting.php?backgroundcolor=seashell&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">seashell</a></td>";
+     print "<td style=\"background-color:sienna\"><a href=\"setting.php?backgroundcolor=sienna&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">sienna</a></td>";
+     print "<td style=\"background-color:silver\"><a href=\"setting.php?backgroundcolor=silver&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">silver</a></td>";
+     print "<td style=\"background-color:skyblue\"><a href=\"setting.php?backgroundcolor=skyblue&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">skyblue</a></td>";
+?>
     </tr><tr> 
-     <td style="background-color:slateblue"><a href="setting.php?backgroundcolor=slateblue#farben" style="color:#FFFFFF; text-decoration:none;">slateblue</a></td>
-     <td style="background-color:slategray"><a href="setting.php?backgroundcolor=slategray#farben" style="color:#FFFFFF; text-decoration:none;">slategray</a></td>
-     <td style="background-color:snow"><a href="setting.php?backgroundcolor=snow#farben" style="color:#000000; text-decoration:none;">snow</a></td>
-     <td style="background-color:springgreen"><a href="setting.php?backgroundcolor=springgreen#farben" style="color:#000000; text-decoration:none;">springgreen</a></td>
-     <td style="background-color:steelblue"><a href="setting.php?backgroundcolor=steelblue#farben" style="color:#FFFFFF; text-decoration:none;">steelblue</a></td>
-     <td style="background-color:tan"><a href="setting.php?backgroundcolor=tan#farben" style="color:#FFFFFF; text-decoration:none;">tan</a></td>
-     <td style="background-color:teal"><a href="setting.php?backgroundcolor=teal#farben" style="color:#FFFFFF; text-decoration:none;">teal</a></td>
-     <td style="background-color:thistle"><a href="setting.php?backgroundcolor=thistle#farben" style="color:#000000; text-decoration:none;">thistle</a></td>
+<?php
+     print "<td style=\"background-color:slateblue\"><a href=\"setting.php?backgroundcolor=slateblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">slateblue</a></td>";
+     print "<td style=\"background-color:slategray\"><a href=\"setting.php?backgroundcolor=slategray&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">slategray</a></td>";
+     print "<td style=\"background-color:snow\"><a href=\"setting.php?backgroundcolor=snow&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">snow</a></td>";
+     print "<td style=\"background-color:springgreen\"><a href=\"setting.php?backgroundcolor=springgreen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">springgreen</a></td>";
+     print "<td style=\"background-color:steelblue\"><a href=\"setting.php?backgroundcolor=steelblue&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">steelblue</a></td>";
+     print "<td style=\"background-color:tan\"><a href=\"setting.php?backgroundcolor=tan&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">tan</a></td>";
+     print "<td style=\"background-color:teal\"><a href=\"setting.php?backgroundcolor=teal&ver=$timestamp#farben\" style=\"color:#FFFFFF; text-decoration:none;\">teal</a></td>";
+     print "<td style=\"background-color:thistle\"><a href=\"setting.php?backgroundcolor=thistle&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">thistle</a></td>";
+?>
     </tr><tr>
-     <td style="background-color:tomato"><a href="setting.php?backgroundcolor=tomato#farben" style="color:#000000; text-decoration:none;">tomato</a></td>
-     <td style="background-color:turquoise"><a href="setting.php?backgroundcolor=turquoise#farben" style="color:#000000; text-decoration:none;">turquoise</a></td>
-     <td style="background-color:violet"><a href="setting.php?backgroundcolor=violet#farben" style="color:#000000; text-decoration:none;">violet</a></td>
-     <td style="background-color:wheat"><a href="setting.php?backgroundcolor=wheat#farben" style="color:#000000; text-decoration:none;">wheat</a></td>
-     <td style="background-color:white"><a href="setting.php?backgroundcolor=white#farben" style="color:#000000; text-decoration:none;">white</a></td>
-     <td style="background-color:whitesmoke"><a href="setting.php?backgroundcolor=whitesmoke#farben" style="color:#000000; text-decoration:none;">whitesmoke</a></td>
-     <td style="background-color:yellow"><a href="setting.php?backgroundcolor=yellow#farben" style="color:#000000; text-decoration:none;">yellow</a></td>
-     <td style="background-color:yellowgreen"><a href="setting.php?backgroundcolor=yellowgreen#farben" style="color:#000000; text-decoration:none;">yellowgreen</a></td>
+<?php
+     print "<td style=\"background-color:tomato\"><a href=\"setting.php?backgroundcolor=tomato&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">tomato</a></td>";
+     print "<td style=\"background-color:turquoise\"><a href=\"setting.php?backgroundcolor=turquoise&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">turquoise</a></td>";
+     print "<td style=\"background-color:violet\"><a href=\"setting.php?backgroundcolor=violet&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">violet</a></td>";
+     print "<td style=\"background-color:wheat\"><a href=\"setting.php?backgroundcolor=wheat&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">wheat</a></td>";
+     print "<td style=\"background-color:white\"><a href=\"setting.php?backgroundcolor=white&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">white</a></td>";
+     print "<td style=\"background-color:whitesmoke\"><a href=\"setting.php?backgroundcolor=whitesmoke&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">whitesmoke</a></td>";
+     print "<td style=\"background-color:yellow\"><a href=\"setting.php?backgroundcolor=yellow&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">yellow</a></td>";
+     print "<td style=\"background-color:yellowgreen\"><a href=\"setting.php?backgroundcolor=yellowgreen&ver=$timestamp#farben\" style=\"color:#000000; text-decoration:none;\">yellowgreen</a></td>";
+?>
     </tr>
   </table>  
   </fieldset>
