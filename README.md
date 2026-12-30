@@ -74,7 +74,8 @@ apt upgrade
 
 Next, the web server is installed:
 
-`apt install -y apache2 apache2-utils
+```apache
+apt install -y apache2 apache2-utils
 systemctl status apache2
 apache2 -v
 
@@ -82,7 +83,8 @@ ufw app list
 ufw allow 'Apache'
 ufw status
 
-hostname -I`
+hostname -I
+```
 
 For the initial test, you can now enter the web server's IP address into your browser, and you should see the default page displayed.
 
@@ -102,6 +104,7 @@ apt upgrade
 
 Als nächstes wird der Webserver installiert:
 
+```apache
 apt install -y apache2 apache2-utils
 systemctl status apache2
 apache2 -v
@@ -110,25 +113,30 @@ ufw app list
 ufw allow 'Apache'
 ufw status
 
-hostname -I`
+hostname -I
+```
 
 Für den ersten Test, kann man jetzt die IP-Adresse des Webservers im Browser eingeben und sollte die Default Page angezeigt bekommen.
 
 -----------------------------------------------------------------------------------
 ## Next up is MariaDB:
 
-`apt install mariadb-server mariadb-client
+```apache
+apt install mariadb-server mariadb-client
 systemctl status mariadb
 mariadb --version
-mysql_secure_installation`
+mysql_secure_installation
+```
 
 Once this has been done, you can turn your attention to PHP:
 
-`sudo apt install php php-cli
+```apache
+sudo apt install php php-cli
 sudo apt install php-mysql php-xml php-curl php-zip php-mbstring
 sudo apt install libapache2-mod-php
 sudo systemctl restart apache2
-php --version`
+php --version
+```
 
 If you have multiple PHP versions installed, you can switch between the different versions using
 `update-alternatives --config php`
@@ -139,11 +147,13 @@ For this, you will first need unzip:
 
 `apt install unzip`
 
-`wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.zip -O phpmyadmin.zip
+```apache
+wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.zip -O phpmyadmin.zip
 unzip phpmyadmin.zip
 rm phpmyadmin.zip
 mv phpMyAdmin-*-all-languages phpmyadmin
-chmod -R 0755 phpmyadmin`
+chmod -R 0755 phpmyadmin
+```
 
 Create file:
 `vi /etc/apache2/conf-available/phpmyadmin.conf`
@@ -176,18 +186,22 @@ Alias /phpMyAdmin /usr/share/phpmyadmin
 -----------------------------------------------------------------------------------
 ## Dann kommt die MariaDB dran:
 
-`apt install mariadb-server mariadb-client
+```apache
+apt install mariadb-server mariadb-client
 systemctl status mariadb
 mariadb --version
-mysql_secure_installation`
+mysql_secure_installation
+```
 
 Ist dies geschehen, kann man sich um PHP kümmern:
 
-`sudo apt install php php-cli
+```apache
+sudo apt install php php-cli
 sudo apt install php-mysql php-xml php-curl php-zip php-mbstring
 sudo apt install libapache2-mod-php
 sudo systemctl restart apache2
-php --version`
+php --version
+```
 
 Wer mehrere PHP-Versionen installiert hat, der kann mit
 `update-alternatives --config php`
@@ -199,11 +213,13 @@ Dafür wird vorher noch unzip benötigt:
 
 `apt install unzip`
 
-`wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.zip -O phpmyadmin.zip
+```apache
+wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.zip -O phpmyadmin.zip
 unzip phpmyadmin.zip
 rm phpmyadmin.zip
 mv phpMyAdmin-*-all-languages phpmyadmin
-chmod -R 0755 phpmyadmin`
+chmod -R 0755 phpmyadmin
+```
 
 Datei erstellen:
 `vi /etc/apache2/conf-available/phpmyadmin.conf`
