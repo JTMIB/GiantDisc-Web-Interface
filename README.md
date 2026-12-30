@@ -59,7 +59,7 @@ Dieses Projekt ist als Open-Source-Software unter der **GNU General Public Licen
 * **Metadaten-Analyse:** Für das Auslesen der Audio-Tags wird die Bibliothek **getID3()** von James Heinrich verwendet (integriert im Originalzustand unter der GPL).
   
 -----------------------------------------------------------------------------------
-Instructions
+## Instructions
 
 After the initial installation, enabling SSH, and setting a root password (sudo passwd root), the server's IP address is required—unless a static address was already assigned during installation. This address is necessary to connect via PuTTY.
 
