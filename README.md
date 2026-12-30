@@ -411,9 +411,52 @@ chmod +s chown
 chmod +s ffmpeg
 ```
 
+As of Ubuntu Server 24.04, additional adjustments are required to allow the execution of `eject` as well as the `ps` command by Apache 2.
 
+To do this, create or edit the file /etc/systemd/system/apache2.service.d/override.conf and add the following lines:
+```apache
+[Service]
 
+PrivateDevices=false
+ProtectSystem=false
 
+DeviceAllow=/dev/sr0 rwm
+DeviceAllow=/dev/sr1 rwm
+
+ProtectProc=default
+ProcSubset=all
+
+MemoryDenyWriteExecute=false
+```
+
+Once the permissions have been set, the next step is to install Perl:
+```apache
+apt-get install perl
+a2enmod cgid
+systemctl restart apache2
+```
+
+After that, all that remains is to copy the file music.pl from /var/www/html/music to /usr/lib/cgi-bin:
+```apache
+cd /var/www/html/music
+cp music.pl /usr/lib/cgi-bin/music.pl
+chmod 755 /usr/lib/cgi-bin/music.pl
+```
+
+Since only the red crosses remain visible for the `php.ini` file, a few adjustments need to be made to it. To do this, I will navigate to the `/etc/php/8.5/apache2` directory and edit the `php.ini` file using `vi`. Note that the directory path will differ if you are using a different version of PHP, and you are, of course, free to use a different text editor if you prefer.
+
+In the php.ini file, I change the following lines:
+```apache
+upload_max_filesize = 150M
+max_file_uploads = 50
+post_max_size = 600M
+max_execution_time = 90
+```
+
+The upload parameters are intended for the uploading of audio files. If you anticipate larger files, you can, of course, enter higher values ​​here. Afterward, complete the process by restarting Apache:
+`systemctl restart apache2`
+
+The GiantDisc web interface should now be functional. The only potential sticking point is accessing the CD drive. You may need to go to the menu and select "Options" – "Settings," where you can choose the desired CD/DVD drive. In most cases, the default `/dev/cdrom` should suffice. Personally, I use an old Esprimo Q900 with a built-in CD/DVD drive; however, these drives tend to age quite quickly and often become unsuitable for reading audio CDs. For this reason, I use an external USB CD/DVD drive, for which I have set the path to `/dev/sr1`.
 
 -----------------------------------------------------------------------------------
 ## Software von Drittanbietern
@@ -448,29 +491,10 @@ chmod +s chown
 chmod +s ffmpeg
 ```
 
+Seit Ubuntu-Server 24.04 sind noch weitere Ergänzungen nötig, damit eject und auch der Befehl ps von Apache 2 ausgeführt werden darf.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-As of Ubuntu Server 24.04, additional adjustments are required to allow Apache 2 to execute the `eject` and `ps` commands.
-
-To do this, create or edit the file `/etc/systemd/system/apache2.service.d/override.conf` and add the following lines:
-
+Dazu ist die Datei /etc/systemd/system/apache2.service.d/override.conf zu erstellen/bearbeiten und mit folgenden Zeilen zu versehen:
+```apache
 [Service]
 
 PrivateDevices=false
@@ -481,46 +505,41 @@ DeviceAllow=/dev/sr1 rwm
 
 ProtectProc=default
 ProcSubset=all
+
 MemoryDenyWriteExecute=false
+```
 
-
-Once the permissions have been set, the next step is to install Perl:
-
+Sind die Berechtigungen gesetzt, dann wird als nächstes Perl installiert:
+```apache
 apt-get install perl
 a2enmod cgid
 systemctl restart apache2
+```
 
-After that, the file music.pl simply needs to be copied from /var/www/html/music to /usr/lib/cgi-bin:
-
+Danach muss nur noch die Datei music.pl aus /var/www/html/music nach /usr/lib/cgi-bin kopiert werden:
+```apache
 cd /var/www/html/music
 cp music.pl /usr/lib/cgi-bin/music.pl
 chmod 755 /usr/lib/cgi-bin/music.pl
+```
 
-Since only the red crosses for the php.ini are visible now, a few adjustments need to be made to that file. To do this, I switch to the `/etc/php/8.5/apache2` directory and edit the `php.ini` file using `vi`. The directory path will differ if you are using a different PHP version, and you are, of course, welcome to use a different editor if you prefer.
+Da jetzt nur noch die roten Kreuzchen von der php.ini zu sehen sind, müssen an dieser noch ein paar Anpassungen durchgeführt werden. Dazu wechsle ich in das Verzeichnis /etc/php/8.5/apache2 und bearbeite mit vi die php.ini. Bei einer anderern PHP-Version wird sich auch das Verzeichnis ändern und wer mit einem anderen Editor arbeiten möchte, der darf dieses selbstverständlich gerne tun.
 
-I am changing the following lines in the php.ini file:
-
+In der php.ini ändere ich folgende Zeilen:
+```apache
 upload_max_filesize = 150M
 max_file_uploads = 50
 post_max_size = 600M
 max_execution_time = 90
+```
 
-The upload parameters are intended for uploading audio files. If you expect larger files, you can of course enter higher values ​​here. Then, finish by restarting Apache:
+Die Parameter für Upload sind für ein Upload von Audiodateien gedacht. Wer größere Dateien erwartet, der darf hier natürlich auch größere Werte eintragen. Danach mit einem Neustart von Apache abschließen:
+`systemctl restart apache2`
 
-systemctl restart apache2
-
-The GiantDisc web interface should now be fully functional. The only potential sticking point is accessing the CD drive. You may need to go to the "Options" – "Settings" menu to select the desired CD/DVD drive. The default setting, `/dev/cdrom`, should suffice. I personally use a retired Esprimo Q900 with a built-in CD/DVD drive; however, these drives tend to age quickly and often become unsuitable for ripping audio CDs. For this reason, I use an external USB CD/DVD drive. In my case, I use `/dev/sr1`.
-
------------------------------------------------------------------------------------
-
-I have included two buttons to allow the albums or playlists to be played.
-The first button generates M3U files. The second button generates XSPF files. To ensure the Firefox browser knows how to handle them, two additional entries must be added under Settings > Applications.
-On my system, M3U files launch the foobar2000 player, while XSPF files launch VLC. In principle, it is also possible to use other players.
-In other browsers and on other systems, the settings are tucked away in different places. It would be boring if everything were uniform, after all.
+Jetzt sollte das GiantDisc-Web-Interface funktionsfähig sein. Die einzige Ecke, an der es noch klemmen kann, ist das Ansprechen des CD-Laufwerks. Hier kann es sein, dass man über das Menü Optionen – Einstellungen. Dort angekommen, kann man das gewünschte CD/DVD-Laufwerk auswählen. Als Standard sollte /ev/cdrom ausreichen. Ich selbst setze ja einen ausgedienten Esprimo Q900 mit eingebautem CD/DVD-Laufwerk ein. Diese Laufwerke altern aber recht schnell und sind somit nicht mehr zum Einlesen von Audio-CDs zu gebrauchen. Deshalb setze ich ein externes CD/DVD-Laufwerk per USB ein. In diesem Fall setze ich /dev/sr1 ein.
 
 -----------------------------------------------------------------------------------
-
-Backing up data from the GiantDisc web interface
+## Backing up data from the GiantDisc web interface
 
 When performing a backup, it is important to back up both the scripts and the underlying directories. The directories 00, 01, and 02—which contain the music and cover art files—are particularly important. The database is another crucial element; this is why the installation of phpMyAdmin was originally so important. I have since integrated a few scripts into the options menu that allow you to create a database dump with a single click. Restoring a backup is now just as quick. This feature is especially useful when migrating to new hardware.
 
@@ -528,33 +547,61 @@ As a side note:
 Back when I was using openSUSE, I used MySQLDumper to create a full backup with a single click and restore an earlier database state just as easily. Unfortunately, however, MySQLDumper is no longer being developed, so it cannot be used with PHP8 and MariaDB.
 
 -----------------------------------------------------------------------------------
+## Die Sicherung der Daten vom GiantDisc-Web-Interface
 
-Adjust partition
+Bei einer Sicherung ist es wichtig, dass die Scripte und die darunter liegenden Verzeichnisse gesichert werden. Besonders wichtig sind die Verzeichnisse 00 und 01 und 02 in denen die Musikdateien und die Coverdateien liegen. Der weitere wichtige Punkt ist die Datenbank. Deshalb war ursprünglich die Installation von phpMyAdmin so wichtig. Inzwischen habe ich unter Optionen ein paar Scripte integriert, um per Mausklick einen Datenbankdump zu erstellen. Genauso schnell ist es inzwischen auch möglich eine Backup wieder einzuspielen. Diese Möglichkeit ist besonders dann interessant, wenn man die Hardware migriert.
+
+So nebenbei:
+Zu der Zeit als ich noch openSuSE verwendet hatte, habe ich MySQLDumper verwendet um mit einem Mausklick ein vollständiges Backup zu erstellen und mit einem Mausklick einen älteren Datenbankzustand wieder herzustellen. Nur leider wird MySQLDumper nicht mehr weiter entwickelt und ist somit unter PHP8 und Maria-DB nicht verwendbar.
+
+-----------------------------------------------------------------------------------
+## Adjust partition
 
 Anyone who has successfully installed Ubuntu might wonder where all the hard drive capacity has gone. If you do not adjust the partition during installation, a large portion of the drive remains unused. However, this can be changed later. To get an overview, enter the following command:
 
-vgdisplay
+`vgdisplay`
 
 The relevant figures are then Alloc PE / Size for the partition size currently in use
 and Free PE / Size for the capacity not yet in use.
 
 To get a more detailed overview of the volume group currently in use, you can enter this command:
 
-lvdisplay
+`lvdisplay`
 
 If you wish to assign the full capacity of the disk to this volume group, two commands are required:
-
+```apache
 lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
 resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv
+```
 
 -----------------------------------------------------------------------------------
+## Partition anpassen
 
-Legacy hardware
+Wer eine Ubuntu Installtion erfolgreich durchgeführt hat, der wird sich wundern, wo denn die ganze Festplattenkapazität geblieben ist. Denn wenn man die Partion wärend der Installation nicht anpasst, dann wird ein großer Teil der Platte ungenutzt bleiben. Die lässt sich aber nachträglich ändern. Um einen Überblick zu bekommen gibt man folgenden Befehl ein:
+
+`vgdisplay`
+
+Die interessanten Angaben sind dann Alloc PE / Size für die bisher genutze Partitionsgröße
+und Free PE / Size für die bisher nicht genutzte Kapazität.
+
+Um einen genaueren Überblick über die bisher genutzte Volum-Gruppe zu bekommen kann man diesen Befehl eingeben:
+
+`lvdisplay`
+
+Möchte man die vollständige Kapazität seine Platte dieser Volum-Gruppe zuweisen, sind dann zwei Befehle notwendig:
+```apache
+lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv
+```
+
+-----------------------------------------------------------------------------------
+## Legacy hardware
 
 Since I use somewhat older hardware, problems arise when the kernel updates over time. Ubuntu usually performs these updates or upgrades silently in the background. In most cases, this causes no issues. However, every now and then, such an upgrade leads to a "kernel panic" upon rebooting. You are lucky if you still have a working kernel available in the boot menu. If that is not the case, you are in a really tight spot. To prevent this, you need to edit the file `20auto-upgrades` in the `/etc/apt/apt.conf.d` directory. Here is what the file looks like on my system:
-
+```apache
 APT::Periodic::Update-Package-Lists "0";
 APT::Periodic::Unattended-Upgrade "0";
+```
 
 Note: Upgrades are generally important. This measure only makes sense for older hardware that is not supported by newer kernels.
 
@@ -562,9 +609,23 @@ Another sensible measure to prevent data loss is regularly backing up the system
 
 As an alternative to the measure described here for preventing a kernel update, there are now other ways to block package and kernel updates.
 
------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------
+## Alte Hardware
 
-Shutting down the server via the browser
+Da ich bei mir etwas ältere Hardware einsetze, führt dies zu Problemen, wenn sich der Kernel mit der Zeit updatet. Diese Update oder Upgrades führt Ubuntu meist unbemerkt im Hintergrund durch. In den meisten Fällen ist dies auch unproblematisch. Hin und wieder kommt es aber vor, dass ein solches Upgrade bei einem Neustart zu einem "Kernel panic" führt. Man kann sich glücklich schätzen, wenn man noch in der Auswahl einen funktionierenden Kernel hat. Ist dies nicht mehr der Fall, dann steht mal wirklich blöd da. Um dies zu verhindern, muss man im Verzeichnis /etc/apt/apt.conf.d die Datei 20auto-upgrades bearbeiten. Bei mir sieht der Inhalt der Datei dann wie folgt aus:
+```apache
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Unattended-Upgrade "0";
+```
+
+Hinweis: Upgrade sind grundsätzlich wichtig. Diese Maßnahme macht nur bei älterer Hardware Sinn, die von neueren Kernel nicht unterstützt werden.
+
+Eine weitere sinnvolle Maßnahme um Datenverlust vorzubeugen sind regelmäße Sicherungen der Systemplatte. Dazu setze ich Macrium Reflect ein. Alternativ kann man natürlich auch Acronis einsetzen.
+
+Alternativ zu der hier beschriebenen Maßnahme ein Kernel-Update zu verhindern, gibt es inzwischen auch andere Möglichkeiten Paket- und Kernel-Updates zu blockieren.
+
+-----------------------------------------------------------------------------------
+## Shutting down the server via the browser
 
 To grant the web server permission to shut down the machine,
 a line must be added to /etc/sudoers. The easiest way to do this is using nano.
@@ -573,10 +634,10 @@ and then at the end of the file
 www-data ALL=(ALL) NOPASSWD: /usr/sbin/shutdown
 register.
 
-Damit das Script beim Systemstart mit hochläuft:
+To ensure the script runs automatically at system startup:
 sudo nano /etc/systemd/system/shutdown_server.service
 and paste this content:
-
+```apache
 [Unit]
 Description=Automatischer Start des Python Skripts
 After=network.target
@@ -590,10 +651,50 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
+```
 
 Automatic startup of the script
-
+```apache
 sudo systemctl daemon-reload
 sudo systemctl enable shutdown_server.service
 sudo systemctl start shutdown_server.service
+```
+
+-----------------------------------------------------------------------------------
+## Herunterfahren des Servers per Browser
+
+Um dem Webserver das Recht geben, die Maschine herunter zu fahren,
+muss eine Zeile in die /etc/sudoers eingetragen werden. Am Einfachsten geht dies mit nano.
+sudo visudo
+und dann am Ende der Datei
+www-data ALL=(ALL) NOPASSWD: /usr/sbin/shutdown
+eintragen.
+
+Damit das Script beim Systemstart mit hochläuft:
+
+sudo nano /etc/systemd/system/shutdown_server.service
+und diesen Inhalt einfügen:
+```apache
+[Unit]
+Description=Automatischer Start des Python Skripts
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/html/music
+ExecStart=/usr/bin/python3 /var/www/html/music/shutdown_server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Automatisches Starten des Scripts
+```apache
+sudo systemctl daemon-reload
+sudo systemctl enable shutdown_server.service
+sudo systemctl start shutdown_server.service
+```
+
 -----------------------------------------------------------------------------------
