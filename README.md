@@ -180,8 +180,72 @@ Alias /phpMyAdmin /usr/share/phpmyadmin
     Require all denied
 </Directory>
 ```
+Then enter a few more commands:
 
+```apache
+a2enconf phpmyadmin
+mkdir /usr/share/phpmyadmin
+cp -R phpmyadmin /usr/share/
+mkdir /usr/share/phpmyadmin/tmp/
+chown -R www-data:www-data /usr/share/phpmyadmin/tmp/
+```
 
+Now, restart the web server:
+
+`systemctl restart apache2`
+
+If you now enter the IP address followed by /phpMyAdmin into your browser, you should see the phpMyAdmin login page.
+
+The next few commands deal with setting up access for the database.
+
+```apache
+mysql -u root
+UPDATE mysql.user SET plugin = 'mysql_native_password' WHERE user = 'root' AND plugin = 'unix_socket';
+FLUSH PRIVILEGES;
+exit
+```
+
+Set a password for the root user in MySQL:
+`mysql -u root -p`
+
+Create an 'admin' user for phpMyAdmin:
+```apache
+create user admin@localhost identified by 'geheim';
+grant all privileges on *.* to admin@localhost with grant option;
+flush privileges;
+exit;
+```
+
+You can now use this user to log in to the phpMyAdmin page.
+
+The next step is to move the scripts onto the web server.
+To do this, I switch to the web server's document root directory using `cd /var/www/html/`.
+A new folder named `music` is created using `mkdir music`, followed by `chmod 777 music`.
+The contents of the ZIP archive are then copied into this folder using WinSCP.
+Finally, the necessary permissions are set by running the commands `chmod 777 -R music` and `chown nobody:nogroup -R music`.
+
+Now, let’s move on to the database; for this, I will switch to the following directory: /var/www/html/music/database
+After that, enter the following commands, one line at a time:
+
+```apache
+mysql -u root -p
+insert Password
+DROP DATABASE IF EXISTS GiantDisc;
+CREATE DATABASE GiantDisc;
+use GiantDisc;
+CREATE USER 'music'@'localhost' IDENTIFIED BY 'music';
+select * from mysql.user;
+GRANT ALL PRIVILEGES ON GiantDisc . * TO 'music'@'localhost';
+FLUSH PRIVILEGES;
+Exit
+```
+
+And the following command is used to create the database tables:
+`mysql -u root -p < create-tables.mysql`
+
+From now on, it should be possible to access the first page of the GiantDisc web interface by going to http://ipaddress/music.
+
+Although a large number of errors are still listed here, they will be resolved one by one in the coming steps.
 
 -----------------------------------------------------------------------------------
 ## Dann kommt die MariaDB dran:
@@ -246,58 +310,57 @@ Alias /phpMyAdmin /usr/share/phpmyadmin
     Require all denied
 </Directory>
 ```
+Dann noch ein paar Befehle eingeben:
 
-
-
-
-
-
-
-
-
-Then enter a few more commands:
-
+```apache
 a2enconf phpmyadmin
 mkdir /usr/share/phpmyadmin
 cp -R phpmyadmin /usr/share/
 mkdir /usr/share/phpmyadmin/tmp/
 chown -R www-data:www-data /usr/share/phpmyadmin/tmp/
+```
 
-Now restart the web server:
-systemctl restart apache2
+Jetzt noch den Webserver neu starten:
 
-If you now enter the IP address followed by `/phpMyAdmin` in your browser, you should see the phpMyAdmin login page.
+`systemctl restart apache2`
 
-The next commands deal with setting up database access.
+Wenn man jetzt im Browser die IP-Adresse gefolgt von einem /phpMyAdmin eingibt, sollte man schon mal die Anmeldeseite von phpMyAdmin zu sehen bekommen.
 
+In den nächste Befehlen geht es um das Einrichten der Zugänge für die Datenbank.
+
+```apache
 mysql -u root
 UPDATE mysql.user SET plugin = 'mysql_native_password' WHERE user = 'root' AND plugin = 'unix_socket';
 FLUSH PRIVILEGES;
 exit
+```
 
-Set the root password for MySQL:
-mysql -u root -p
+Kennwort auf mysql für root vergeben:
+`mysql -u root -p`
 
 User admin für phpmyadmin anlegen:
-create user admin@localhost identified by 'secret';
+```apache
+create user admin@localhost identified by 'geheim';
 grant all privileges on *.* to admin@localhost with grant option;
 flush privileges;
 exit;
+```
 
-You can now log in to the phpMyAdmin page using this user.
+Mit diesem User kann man sich jetzt auf der phpMyAdmin-Seite anmelden.
 
-The next step is to transfer the scripts to the web server.
-To do this, I switch to the web server's document root directory using `cd /var/www/html/`.
-A new folder is created with `mkdir music`, followed by `chmod 777 music`.
-The contents of the ZIP archive are copied into this folder using WinSCP.
-Finally, the necessary permissions are set using the commands `chmod 777 -R music` and `chown nobody:nogroup -R music`.
+Im nächsten Schritt geht es darum die Scripte auf den Webserver zu bringen.
+Dazu wechsle ich mit cd /var/www/html/ in das Webserver-document-root-Verzeichnis.
+Es wird mit mkdir music ein neuer Ordner erstellt. Danach: chmod 777 music.
+In diesen Ordner wird der Inhalt des ZIP-Archivs per WinSCP hineinkopiert.
+Danach mit den Befehlen chmod 777 -R music und chown nobody:nogroup -R music die nötigen Berechtigungen setzen.
 
-Now for the database; to do this, I switch to the
-directory: /var/www/html/music/database
-Then, enter the following commands line by line:
+Nun geht es um die Datenbank und ich wechsle dafür in das
+Verzeichnis: /var/www/html/music/database
+Danach sind Zeile für Zeile folgende Befehle einzugeben:
 
+```apache
 mysql -u root -p
-insert Password
+Passwort eingeben
 DROP DATABASE IF EXISTS GiantDisc;
 CREATE DATABASE GiantDisc;
 use GiantDisc;
@@ -306,18 +369,22 @@ select * from mysql.user;
 GRANT ALL PRIVILEGES ON GiantDisc . * TO 'music'@'localhost';
 FLUSH PRIVILEGES;
 Exit
+```
 
-And the database tables are created with the following command:
+Und mit dem folgenden Befehl werden die Datenbanktabellen erstellt:
+`mysql -u root -p < create-tables.mysql`
 
-mysql -u root -p < create-tables.mysql
+Ab jetzt sollte es möglich sein per http://ipadresse/music die erste Seite vom GiantDisc-Webinterface angezeigt zu bekommen.
 
-From now on, it should be possible to view the first page of the GiantDisc web interface by visiting http://ipaddress/music.
+Hier sind zwar noch jede Menge Fehler aufgelistet, die werden in den nächsten Schritten aber Stück für Stück beseitigt.
 
-A large number of errors are still listed here, but they will be eliminated step by step in the coming stages.
+-----------------------------------------------------------------------------------
+## Third-party software
 
-To do this, simply install the "required third-party software" using the following commands:
-
+Although a large number of errors are still listed here, they will be resolved one by one in the coming steps.
+```apache
 apt install cdparanoia
+apt install cdda2wav
 apt install lame
 apt install vorbis-tools
 apt install flac
@@ -326,10 +393,12 @@ apt install mp3info
 apt install cd-discid
 apt install opus-tool
 apt install ffmpeg
+```
 
-Next, switch to the /usr/bin directory. Once there, execute the following commands to allow the system user www-data to launch the programs:
-
+Next, change to the /usr/bin directory. Once there, execute the following commands to ensure that the system user www-data is permitted to launch the programs:
+```apache
 chmod +s cdparanoia
+chmod +s cdda2wav
 chmod +s lame
 chmod +s oggenc
 chmod +s cd-discid
@@ -340,6 +409,63 @@ chmod +s mp3info
 chmod +s chmod
 chmod +s chown
 chmod +s ffmpeg
+```
+
+
+
+
+
+-----------------------------------------------------------------------------------
+## Software von Drittanbietern
+
+Dazu wird jetzt einfach die "Erforderliche Software von Drittanbietern" mit den folgenden Befehlen installiert:
+```apache
+apt install cdparanoia
+apt install cdda2wav
+apt install lame
+apt install vorbis-tools
+apt install flac
+apt install cdtool
+apt install mp3info
+apt install cd-discid
+apt install opus-tool
+apt install ffmpeg
+```
+
+Als nächstes wird in das Verzeichnis /usr/bin gewechselt. Dort angekommen werden folgende Befehle ausgeführt, damit der System-User www-data die Programme auch starten darf:
+```apache
+chmod +s cdparanoia
+chmod +s cdda2wav
+chmod +s lame
+chmod +s oggenc
+chmod +s cd-discid
+chmod +s metaflac
+chmod +s eject
+chmod +s opusenc
+chmod +s mp3info
+chmod +s chmod
+chmod +s chown
+chmod +s ffmpeg
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 As of Ubuntu Server 24.04, additional adjustments are required to allow Apache 2 to execute the `eject` and `ps` commands.
 
