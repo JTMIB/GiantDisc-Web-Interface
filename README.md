@@ -145,25 +145,28 @@ Create file:
 `vi /etc/apache2/conf-available/phpmyadmin.conf`
 
 Insert this content:
-```# phpMyAdmin Apache configuration
+```apache
+# phpMyAdmin Apache configuration
 
 Alias /phpMyAdmin /usr/share/phpmyadmin
 
 <Directory /usr/share/phpmyadmin>
-Options SymLinksIfOwnerMatch
-DirectoryIndex index.php
+    Options SymLinksIfOwnerMatch
+    DirectoryIndex index.php
 </Directory>
 
 # Disallow web access to directories that don't need it
 <Directory /usr/share/phpmyadmin/templates>
-Require all denied
+    Require all denied
 </Directory>
 <Directory /usr/share/phpmyadmin/libraries>
-Require all denied
+    Require all denied
 </Directory>
 <Directory /usr/share/phpmyadmin/setup/lib>
-Require all denied
-</Directory>```
+    Require all denied
+</Directory>
+```
+
 
 
 -----------------------------------------------------------------------------------
@@ -202,25 +205,28 @@ Datei erstellen:
 `vi /etc/apache2/conf-available/phpmyadmin.conf`
 
 Diesen Inhalt einfügen:
-```# phpMyAdmin Apache configuration
+```apache
+# phpMyAdmin Apache configuration
 
 Alias /phpMyAdmin /usr/share/phpmyadmin
 
 <Directory /usr/share/phpmyadmin>
-Options SymLinksIfOwnerMatch
-DirectoryIndex index.php
+    Options SymLinksIfOwnerMatch
+    DirectoryIndex index.php
 </Directory>
 
 # Disallow web access to directories that don't need it
 <Directory /usr/share/phpmyadmin/templates>
-Require all denied
+    Require all denied
 </Directory>
 <Directory /usr/share/phpmyadmin/libraries>
-Require all denied
+    Require all denied
 </Directory>
 <Directory /usr/share/phpmyadmin/setup/lib>
-Require all denied
-</Directory>```
+    Require all denied
+</Directory>
+```
+
 
 
 
