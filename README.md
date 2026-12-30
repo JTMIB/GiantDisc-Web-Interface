@@ -1,3 +1,4 @@
+## Introduction
 The GiantDisc Web Interface is the successor to the GiantDisc jukebox created by Rolf Brugger in 2003.
 I have continued the project on the web server side and am currently developing it further for Ubuntu Server 26.04.
 
@@ -17,7 +18,7 @@ The original instructions can be found here:
 https://thoens.de/?Bastelkiste___GiantDisc-Web-Interface
 
 -----------------------------------------------------------------------------------
-
+## Einleitung
 Beim GiantDisc Web Interface handelt es sich um die Weiterführung
 der GiantDisc Jukebox von Rolf Brugger aus dem Jahre 2003.
 Ich habe dieses Projekt auf Webserver-Seite weitergeführt
