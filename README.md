@@ -67,8 +67,10 @@ Following the initial installation, the activation of SSH, and the setting of a 
 
 After that, the installation is first brought up to date:
 
-`apt update
-apt upgrade`
+```apache
+apt update
+apt upgrade
+```
 
 Next, the web server is installed:
 
@@ -93,8 +95,10 @@ Nach der Grundinstallation, dem Aktivieren von SSH und dem Vergeben eines root-P
 
 Danach wird die Installation erstmal auf den neusten Stand gebracht:
 
-`apt update
-apt upgrade`
+```apache
+apt update
+apt upgrade
+```
 
 Als nächstes wird der Webserver installiert:
 
